@@ -562,6 +562,19 @@ textarea{border-radius:24px}
 #tap-hint{margin-top:14px}
 .stamp{right:max(18px,calc(50vw - 460px))}
 
+/* Invitation + consent on one screen */
+.who-card{background:var(--surface);border:var(--bw) solid var(--line);border-radius:32px;padding:22px 28px 8px;margin:0 0 18px}
+.who-title{font:800 1.3rem var(--font-display);margin:0 0 4px}
+.who-list{list-style:none;margin:0;padding:0}
+.who-list li{display:flex;gap:16px;align-items:flex-start;padding:14px 0;border-bottom:2px solid var(--line)}
+.who-list li:last-child{border-bottom:0}
+.who-list .ck{width:30px;height:30px;margin-top:2px;background:var(--ink);color:var(--surface)}
+.who-list .ck svg{width:18px;height:18px}
+.agree{border-radius:28px}
+.who-list b{display:block;font-size:1.12rem}
+.who-list span{color:var(--muted)}
+#s-invite .agree{margin-bottom:8px}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -699,12 +712,12 @@ textarea{border-radius:24px}
       <span class="lbl" id="lbl-inv-topic">Demo: try another type of check-up</span>
       <div class="chips topic-pick" role="group" aria-labelledby="lbl-inv-topic"><button class="chip" type="button" data-topic-pick="general" aria-pressed="false">General check-up</button><button class="chip" type="button" data-topic-pick="gyn" aria-pressed="true">Gynecology</button><button class="chip" type="button" data-topic-pick="digest" aria-pressed="false">Digestion</button><button class="chip" type="button" data-topic-pick="sleep" aria-pressed="false">Sleep and energy</button></div>
     </div>
-    <ol class="steps" style="grid-template-columns:1fr">
-      <li><span class="step-n">1</span><div><b>Confirm it's you</b><p>We send a one-time code. No password needed.</p></div></li>
-      <li><span class="step-n">2</span><div><b>Answer four short chapters</b><p>About 12 minutes, a few questions per screen. You can go back and change any answer.</p></div></li>
-      <li><span class="step-n">3</span><div><b>Check your brief</b><p>AI puts your answers on one page. It adds no diagnosis, and you can edit everything.</p></div></li>
-    </ol>
-    <div class="nav"><button class="link" type="button" data-goto="s-home">Home</button><button class="btn" type="button" data-next>Let's start <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 4l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <div class="who-card">
+      <h3 class="who-title">Who sees your answers</h3>
+      <ul class="who-list"><li><span class="ck" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 10.5l3.2 3.2L15 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>You</b><span>Always. Your answers belong to you.</span></div></li><li><span class="ck" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 10.5l3.2 3.2L15 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Dr. Maria Petrova</b><span>This self-check, for your appointment on 14 December.</span></div></li><li><span class="ck" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 10.5l3.2 3.2L15 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Nobody else</b><span>Not shared with anyone else, and not sold.</span></div></li><li><span class="ck" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 10.5l3.2 3.2L15 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>You decide</b><span>You can stop sharing or delete everything at any time.</span></div></li></ul>
+    </div>
+    <label class="agree"><input type="checkbox" id="agree"> I agree that my answers are stored securely and shared with Dr. Maria Petrova for this appointment.</label>
+    <div class="nav"><button class="link" type="button" data-goto="s-home">Home</button><button class="btn" type="button" id="agree-next" data-next disabled>Let's start <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 4l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </div>
 </section>
 
@@ -723,20 +736,6 @@ textarea{border-radius:24px}
   </div>
 </section>
 
-<section class="screen" id="s-consent" data-chapter="0" hidden>
-  <div class="wrap">
-    <span class="eyebrow">Your answers, your choice</span>
-    <h2 class="q">Who sees your answers</h2>
-    <ul class="who-sees">
-      <li><b>You</b><span>Always. Your answers belong to you.</span></li>
-      <li><b>Dr. Maria Petrova</b><span>This self-check, for your appointment on 14 December.</span></li>
-      <li><b>Nobody else</b><span>Not shared with anyone else, and not sold.</span></li>
-      <li><b>You decide</b><span>You can stop sharing or delete everything at any time.</span></li>
-    </ul>
-    <label class="agree"><input type="checkbox" id="agree"> I agree that my answers are stored securely and shared with Dr. Maria Petrova for this appointment.</label>
-    <div class="nav"><button class="link" type="button" data-back>Back</button><button class="btn" type="button" id="agree-next" data-next disabled>Continue</button></div>
-  </div>
-</section>
 
 <!-- CHAPTER 1 -->
 <section class="screen" id="s-concern" data-chapter="1" hidden>
