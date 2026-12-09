@@ -529,6 +529,28 @@ textarea,input[type="text"],input[type="time"],input[type="date"],input[type="nu
 .stamp small{display:block;margin-top:3px;font-size:.6rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 @media (max-width:640px){.stamp{top:calc(env(safe-area-inset-top,0px) + 132px);padding:4px 10px 5px}.stamp b{font-size:1.4rem}.stamp small{font-size:.5rem}}
 
+/* ===== Pill shapes, GO tiles, vivid colors ===== */
+:root{--t-general:#007F57;--t-general-s:#EAF8F2;--t-gyn:#C81E56;--t-gyn-s:#FDEEF3;--t-digest:#B34D00;--t-digest-s:#FEF2E8;--t-sleep:#2456E0;--t-sleep-s:#EDF2FE}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--t-general:#3DDBA5;--t-general-s:#123A2E;--t-gyn:#FF7EA8;--t-gyn-s:#45182A;--t-digest:#FFAA55;--t-digest-s:#47260C;--t-sleep:#86A8FF;--t-sleep-s:#1A2650}}
+:root[data-theme="dark"]{--t-general:#3DDBA5;--t-general-s:#123A2E;--t-gyn:#FF7EA8;--t-gyn-s:#45182A;--t-digest:#FFAA55;--t-digest-s:#47260C;--t-sleep:#86A8FF;--t-sleep-s:#1A2650}
+:root[data-visit="general"][data-visit][data-visit]{--c1:var(--t-general);--c1s:var(--t-general-s);--c2:var(--t-general);--c2s:var(--t-general-s);--c3:var(--t-general);--c3s:var(--t-general-s);--c4:var(--t-general);--c4s:var(--t-general-s)}
+:root[data-visit="gyn"][data-visit][data-visit]{--c1:var(--t-gyn);--c1s:var(--t-gyn-s);--c2:var(--t-gyn);--c2s:var(--t-gyn-s);--c3:var(--t-gyn);--c3s:var(--t-gyn-s);--c4:var(--t-gyn);--c4s:var(--t-gyn-s)}
+:root[data-visit="digest"][data-visit][data-visit]{--c1:var(--t-digest);--c1s:var(--t-digest-s);--c2:var(--t-digest);--c2s:var(--t-digest-s);--c3:var(--t-digest);--c3s:var(--t-digest-s);--c4:var(--t-digest);--c4s:var(--t-digest-s)}
+:root[data-visit="sleep"][data-visit][data-visit]{--c1:var(--t-sleep);--c1s:var(--t-sleep-s);--c2:var(--t-sleep);--c2s:var(--t-sleep-s);--c3:var(--t-sleep);--c3s:var(--t-sleep-s);--c4:var(--t-sleep);--c4s:var(--t-sleep-s)}
+
+.btn,.chip,.side,.tabs,.tab,.lang,.checks label,.agree,.roadmap li,.linkrow code,.pill,.kicker,.eyebrow{border-radius:999px}
+input[type="text"],input[type="time"],input[type="date"],input[type="number"]{border-radius:999px;padding-left:20px;padding-right:20px}
+textarea{border-radius:24px}
+.checks label,.agree{padding:16px 24px}
+.card,.get,.steps li,.role,.promise li,.appt,.hrow,.who-sees li,.appt-card,.danger,.newappt,.fact,.milestone,.patient .card,.linkbox,#s-home .hero-block,.tip,.alert{border-radius:32px}
+.visit-grid .chip::before{display:none}
+.visit-grid .chip{padding-left:28px;border-radius:999px}
+#home-topics .chip{min-height:84px;padding:12px 14px 12px 30px;justify-content:space-between;font-size:1.25rem}
+.go{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--on-accent);color:var(--tc);font:800 .95rem var(--font-display);letter-spacing:.06em;opacity:0;transform:scale(.4);transition:opacity .2s ease,transform .25s ease}
+#home-topics [aria-pressed="true"] .go{opacity:1;transform:none}
+#tap-hint{margin-top:14px}
+.stamp{right:max(18px,calc(50vw - 460px))}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -583,8 +605,8 @@ textarea,input[type="text"],input[type="time"],input[type="date"],input[type="nu
     <section class="block">
       <h2 class="block-title" id="topic-title">Try the demo with a different check-up</h2>
       <p class="small-note" style="margin:-8px 0 16px">Changes the patient's questions, the brief and the colors.</p>
-      <div class="chips visit-grid topic-pick" role="group" aria-labelledby="topic-title"><button class="chip" type="button" data-topic-pick="general" aria-pressed="false">General check-up</button><button class="chip" type="button" data-topic-pick="gyn" aria-pressed="true">Gynecology</button><button class="chip" type="button" data-topic-pick="digest" aria-pressed="false">Digestion</button><button class="chip" type="button" data-topic-pick="sleep" aria-pressed="false">Sleep and energy</button></div>
-      <div class="hero-cta"><button class="btn topic-start" type="button" data-goto="s-invite">Start <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 4l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="chips visit-grid topic-pick" id="home-topics" role="group" aria-labelledby="topic-title" aria-describedby="tap-hint"><button class="chip" type="button" data-topic-pick="general" aria-pressed="false"><span>General check-up</span><span class="go" aria-hidden="true">GO</span></button><button class="chip" type="button" data-topic-pick="gyn" aria-pressed="false"><span>Gynecology</span><span class="go" aria-hidden="true">GO</span></button><button class="chip" type="button" data-topic-pick="digest" aria-pressed="false"><span>Digestion</span><span class="go" aria-hidden="true">GO</span></button><button class="chip" type="button" data-topic-pick="sleep" aria-pressed="false"><span>Sleep and energy</span><span class="go" aria-hidden="true">GO</span></button></div>
+      <p class="small-note" id="tap-hint">Tap once to choose, tap again to start.</p>
     </section>
 
     <section class="block" aria-labelledby="how-title">
@@ -1543,7 +1565,10 @@ textarea,input[type="text"],input[type="time"],input[type="date"],input[type="nu
   function setTopic(v){
     topic = v;
     document.documentElement.setAttribute('data-pick', v);
-    Array.prototype.forEach.call(document.querySelectorAll('[data-topic-pick]'), function(b){ b.setAttribute('aria-pressed', b.dataset.topicPick === v ? 'true' : 'false'); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-topic-pick]'), function(b){
+      var on = b.closest('#home-topics') ? (typeof homeSel !== 'undefined' && homeSel === b.dataset.topicPick) : b.dataset.topicPick === v;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
     Array.prototype.forEach.call(document.querySelectorAll('[data-topic]:not(.screen)'), function(x){
       var on = x.dataset.topic.split(' ').indexOf(v) > -1;
       x.hidden = !on;
@@ -1559,6 +1584,15 @@ textarea,input[type="text"],input[type="time"],input[type="date"],input[type="nu
   document.addEventListener('click', function(e){
     var b = e.target.closest('[data-topic-pick]'); if (b) setTopic(b.dataset.topicPick);
   });
+  // Home tiles: first tap selects and shows GO, second tap starts
+  var homeSel = null;
+  document.getElementById('home-topics').addEventListener('click', function(e){
+    var b = e.target.closest('[data-topic-pick]'); if (!b) return;
+    e.stopPropagation();
+    if (homeSel === b.dataset.topicPick) { show(byId('s-invite')); return; }
+    homeSel = b.dataset.topicPick;
+    setTopic(homeSel);
+  }, true);
 
   // ===== Which side is being shown =====
   var mode = 'patient';
@@ -2130,6 +2164,8 @@ textarea,input[type="text"],input[type="time"],input[type="date"],input[type="nu
     "Demo": "Демо",
     "DEMO": "ДЕМО",
     "Do not enter real patient data": "Не въвеждайте реални данни на пациенти",
+    "GO": "СТАРТ",
+    "Tap once to choose, tap again to start.": "Докоснете веднъж, за да изберете, и още веднъж, за да започнете.",
     "Switch to dark theme": "Тъмна тема",
     "About 12 min · No sign-up": "Около 12 мин · Без регистрация",
     "How it works": "Как работи",
