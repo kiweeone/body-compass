@@ -517,6 +517,18 @@ textarea,input[type="text"],input[type="time"],input[type="date"],input[type="nu
 :root[data-visit="sleep"][data-visit]{--c1:var(--t-sleep)}
 :root[data-visit] .btn:not(.ghost):not(.red):not(.topic-start),.side[aria-current="true"]{background:var(--brand);border-color:var(--brand)}
 
+/* Red "DEMO" stamp on every screen; clicks pass through it */
+:root{--stamp:#C8102E}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--stamp:#FF5C70}}
+:root[data-theme="dark"]{--stamp:#FF5C70}
+.stamp{position:fixed;z-index:20;pointer-events:none;top:calc(env(safe-area-inset-top,0px) + 92px);right:max(18px,calc(env(safe-area-inset-right,0px) + 12px));
+  transform:rotate(-11deg);color:var(--stamp);border:4px solid var(--stamp);outline:2px solid var(--stamp);outline-offset:3px;border-radius:10px;
+  padding:6px 16px 7px;text-align:center;opacity:.82;
+  -webkit-mask-image:repeating-linear-gradient(115deg,#000 0 7px,rgba(0,0,0,.72) 7px 9px);mask-image:repeating-linear-gradient(115deg,#000 0 7px,rgba(0,0,0,.72) 7px 9px)}
+.stamp b{display:block;font:800 2rem/1 var(--font-display);letter-spacing:.16em;margin-right:-.16em}
+.stamp small{display:block;margin-top:3px;font-size:.6rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+@media (max-width:640px){.stamp{top:calc(env(safe-area-inset-top,0px) + 132px);padding:4px 10px 5px}.stamp b{font-size:1.4rem}.stamp small{font-size:.5rem}}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -524,6 +536,7 @@ textarea,input[type="text"],input[type="time"],input[type="date"],input[type="nu
 
 </head>
 <body>
+<div class="stamp" aria-hidden="true"><b>DEMO</b><small>Do not enter real patient data</small></div>
 <header class="top">
   <div class="top-in">
     <div class="top-row">
@@ -2115,6 +2128,8 @@ textarea,input[type="text"],input[type="time"],input[type="date"],input[type="nu
     "Changes the patient's questions, the brief and the colors.": "Променя въпросите към пациента, обобщението и цветовете.",
     "Demo: try another type of check-up": "Демо: изпробвайте друг вид преглед",
     "Demo": "Демо",
+    "DEMO": "ДЕМО",
+    "Do not enter real patient data": "Не въвеждайте реални данни на пациенти",
     "Switch to dark theme": "Тъмна тема",
     "About 12 min · No sign-up": "Около 12 мин · Без регистрация",
     "How it works": "Как работи",
