@@ -575,6 +575,19 @@ textarea{border-radius:24px}
 .who-list span{color:var(--muted)}
 #s-invite .agree{margin-bottom:8px}
 
+/* Brief in one column */
+.cols{grid-template-columns:1fr!important;gap:0}
+.cols > section{padding:26px 0;border-top:2px solid var(--line)}
+.cols > section:first-child{border-top:0;padding-top:8px}
+.facts-dl{grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:10px 20px;font-size:1.06rem}
+@media (max-width:520px){.facts-dl{grid-template-columns:1fr;gap:2px}.facts-dl dd{margin-bottom:10px}}
+/* Info pop-ups on condition chips */
+.opt{position:relative;display:block}
+.opt .chip{width:100%;height:100%;padding-right:56px}
+.info{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:2px solid currentColor;background:var(--surface);color:var(--ink);font:800 italic 1rem/1 Georgia,serif;cursor:pointer;display:grid;place-items:center;padding:0}
+.info[aria-expanded="true"]{background:var(--ink);color:var(--surface)}
+.tipbox{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:5;background:var(--ink);color:var(--surface);border-radius:20px;padding:14px 18px;font-size:1rem;line-height:1.45;box-shadow:0 12px 28px -12px rgba(0,0,0,.45)}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -875,11 +888,11 @@ textarea{border-radius:24px}
         <div class="field">
           <span class="lbl" id="lbl-family">Does anyone in your close family have…</span>
           <div class="chips" data-multi role="group" aria-labelledby="lbl-family">
-            <button class="chip" type="button" aria-pressed="true">Endometriosis</button>
-            <button class="chip" type="button" aria-pressed="false">Fibroids</button>
-            <button class="chip" type="button" aria-pressed="true">Thyroid disease</button>
-            <button class="chip" type="button" aria-pressed="false">Diabetes</button>
-            <button class="chip" type="button" aria-pressed="false">Breast or ovarian cancer</button>
+            <span class="opt"><button class="chip" type="button" aria-pressed="true">Endometriosis</button><button class="info" type="button" aria-expanded="false" aria-controls="tip-0" aria-label="What is this?">i</button><span class="tipbox" id="tip-0" role="note" hidden>Tissue like the lining of the womb grows outside the womb and can cause painful periods and pelvic pain.</span></span>
+            <span class="opt"><button class="chip" type="button" aria-pressed="false">Fibroids</button><button class="info" type="button" aria-expanded="false" aria-controls="tip-1" aria-label="What is this?">i</button><span class="tipbox" id="tip-1" role="note" hidden>Non-cancerous growths in the wall of the womb that can cause heavy or long periods.</span></span>
+            <span class="opt"><button class="chip" type="button" aria-pressed="true">Thyroid disease</button><button class="info" type="button" aria-expanded="false" aria-controls="tip-2" aria-label="What is this?">i</button><span class="tipbox" id="tip-2" role="note" hidden>The thyroid gland in the neck makes too much or too little hormone, which affects energy, weight and periods.</span></span>
+            <span class="opt"><button class="chip" type="button" aria-pressed="false">Diabetes</button><button class="info" type="button" aria-expanded="false" aria-controls="tip-3" aria-label="What is this?">i</button><span class="tipbox" id="tip-3" role="note" hidden>The body cannot keep blood sugar in a normal range because it makes too little insulin or does not respond to it well.</span></span>
+            <span class="opt"><button class="chip" type="button" aria-pressed="false">Breast or ovarian cancer</button><button class="info" type="button" aria-expanded="false" aria-controls="tip-4" aria-label="What is this?">i</button><span class="tipbox" id="tip-4" role="note" hidden>In a close relative it can mean a higher inherited risk, which is why doctors ask about it.</span></span>
             <button class="chip" type="button" aria-pressed="false">None I know of</button>
           </div>
           <label class="hint" for="who">Who? (optional)</label>
@@ -1410,6 +1423,21 @@ textarea{border-radius:24px}
     });
   });
 
+  // Info pop-ups: one open at a time; outside tap or Escape closes
+  function closeTips(except){
+    Array.prototype.forEach.call(document.querySelectorAll('.info[aria-expanded="true"]'), function(b){
+      if (b === except) return; b.setAttribute('aria-expanded','false'); document.getElementById(b.getAttribute('aria-controls')).hidden = true;
+    });
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.info');
+    if (!b) { closeTips(); return; }
+    var open = b.getAttribute('aria-expanded') !== 'true';
+    closeTips(b); b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeTips(); });
+
   // Visit type sets the color theme
   function setVisit(v){ document.documentElement.setAttribute('data-visit', v); }
   setVisit('general');
@@ -1760,6 +1788,12 @@ textarea{border-radius:24px}
     "Low iron found in a blood test in 2023. Appendix removed in 2009.": "Ниско желязо в кръвно изследване през 2023 г. Премахнат апендикс през 2009 г.",
     "Does anyone in your close family have…": "Има ли някой от близките ви роднини…",
     "Endometriosis": "Ендометриоза",
+    "Tissue like the lining of the womb grows outside the womb and can cause painful periods and pelvic pain.": "Тъкан, подобна на лигавицата на матката, расте извън нея и може да причинява болезнени менструации и болки в таза.",
+    "Non-cancerous growths in the wall of the womb that can cause heavy or long periods.": "Доброкачествени израстъци в стената на матката, които могат да причиняват обилни или продължителни менструации.",
+    "The thyroid gland in the neck makes too much or too little hormone, which affects energy, weight and periods.": "Щитовидната жлеза на шията произвежда твърде много или твърде малко хормон, което влияе на енергията, теглото и цикъла.",
+    "The body cannot keep blood sugar in a normal range because it makes too little insulin or does not respond to it well.": "Тялото не може да поддържа кръвната захар в нормални граници, защото произвежда малко инсулин или не реагира добре на него.",
+    "In a close relative it can mean a higher inherited risk, which is why doctors ask about it.": "При близък роднина може да означава по-висок наследствен риск, затова лекарите питат за него.",
+    "What is this?": "Какво е това?",
     "Fibroids": "Миома",
     "Thyroid disease": "Заболяване на щитовидната жлеза",
     "Diabetes": "Диабет",
