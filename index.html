@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bg">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -7,8 +7,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Body Compass">
 <meta property="og:url" content="https://compass.kiwee.one/">
-<meta property="og:title" content="Body Compass · Patients arrive prepared">
-<meta property="og:description" content="Demo: the doctor sends a link, the patient prepares at home, the doctor gets a one-page brief. · Пациентите идват подготвени.">
+<meta property="og:title" content="Body Compass · Пациентите идват подготвени">
+<meta property="og:description" content="Демо: пациентът се подготвя за прегледа от вкъщи, а лекарят получава обобщение на една страница, без диагноза и без препоръки.">
 <meta property="og:image" content="https://compass.kiwee.one/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -590,6 +590,11 @@ textarea{border-radius:24px}
 
 .chips.stack{grid-template-columns:1fr}
 
+/* TL;DR on the home page */
+.tldr{margin-top:22px;padding:18px 22px;border-radius:24px;background:var(--bg);border:var(--bw) solid var(--line);max-width:62ch}
+.tldr-k{display:inline-block;font:800 .78rem var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:6px}
+.tldr .lead{margin:0;color:var(--ink);font-size:1.15rem;line-height:1.5}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -638,7 +643,7 @@ textarea{border-radius:24px}
     <div class="hero-block">
       <p class="wordmark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M20.5 11.5l-2.6 6.4-6.4 2.6 2.6-6.4z" fill="currentColor" stroke-linejoin="round"/></svg>Body Compass</p>
       <h1>Patients arrive prepared.</h1>
-      <p class="lead">The doctor sends a link with the booking. The patient answers at home, and the doctor reads a one-page brief before the visit.</p>
+      <div class="tldr"><span class="tldr-k">In short</span><p class="lead">Body Compass helps patients prepare for their appointment at home: a short questionnaire about their concern, history, medicines and daily life. The doctor gets a one-page brief with no diagnosis and no recommendations, and the data stays the patient's.</p></div>
     </div>
 
     <section class="block">
@@ -2009,6 +2014,8 @@ textarea{border-radius:24px}
     "Almost done": "Почти готово",
     "For doctors and their patients": "За лекари и техните пациенти",
     "Patients arrive prepared.": "Пациентите идват подготвени.",
+    "In short": "Накратко",
+    "Body Compass helps patients prepare for their appointment at home: a short questionnaire about their concern, history, medicines and daily life. The doctor gets a one-page brief with no diagnosis and no recommendations, and the data stays the patient's.": "Body Compass помага на пациента да се подготви за прегледа от вкъщи: попълва кратък въпросник за оплакването, историята, лекарствата и ежедневието си. Лекарят получава подредено обобщение на една страница без диагноза и без препоръки, а данните остават собственост на пациента.",
     "The doctor sends a link with the booking. The patient answers at home, and the doctor reads a one-page brief before the visit.": "Лекарят изпраща линк при записването. Пациентът отговаря у дома, а лекарят чете обобщение на една страница преди прегледа.",
     "I'm a doctor": "Аз съм лекар",
     "See upcoming appointments, send links and read briefs.": "Вижте предстоящите прегледи, изпращайте линкове и четете обобщенията.",
@@ -2335,11 +2342,9 @@ textarea{border-radius:24px}
   renderRoadmaps();
   renderAppts(); renderHistory(); renderDelete(); setMode('patient'); setTopic('gyn');
 
-  var saved = 'en';
-  try { saved = localStorage.getItem('bc-lang') || 'en'; } catch (e) {}
-  document.documentElement.lang = 'en';
+  // Always open in Bulgarian; EN stays one tap away
   show(0);
-  if (saved === 'bg') setLang('bg');
+  setLang('bg');
 })();
 </script>
 
