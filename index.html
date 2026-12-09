@@ -1,14 +1,1307 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>body-compass</title>
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Prepare for your doctor's appointment at home and get a one-page brief for your doctor.">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Body Compass Visit Prep</title>
+<meta name="claude:search" content="A step-by-step pre-visit questionnaire that a patient fills in at home before a doctor's appointment, in four short chapters with progress and break screens. It ends in a one-page brief for the doctor and a checklist copy for the patient. Choosing the visit type recolors the flow. Available in English and Bulgarian; also known as a patient intake form or medical history form.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Golos+Text:wght@400;700&family=Onest:wght@500;700&display=swap">
+<style>
+/* Layout: one focus per screen — a single card column under a four-chapter progress rail; the result is a paper-like brief sheet. */
+:root{
+  --bg:#F1F2F2; --surface:#FFFFFF; --sunk:#F6F7F7; --ink:#18191A; --muted:#575B5E; --line:#D8DADC;
+  --c1:#1D5A49; --c1s:#DCEBE4; --c2:#22607A; --c2s:#DCE9EF; --c3:#5B6A1C; --c3s:#E8ECD3; --c4:#2F6B3C; --c4s:#DDEBDF;
+  --brand:var(--c1); --brand-s:var(--c1s);
+  --warn:#9E5410; --warns:#FBEAD7;
+  --alert:#B3261E; --alerts:#FBE3E1;
+  --on-accent:#FFFFFF;
+  --shadow:rgb(20 22 24 / 0.18);
+  --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --font-body:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:14px;
+}
+/* Visit-type themes: picked on the first screen, they recolor the whole flow */
+:root[data-visit="gyn"]{ --c1:#8A3558; --c1s:#F4DEE7; --c2:#6F3F7E; --c2s:#EBE0F0; --c3:#A04A3C; --c3s:#F6E2DD; --c4:#A8344F; --c4s:#F6DCE2; }
+:root[data-visit="digest"]{ --c1:#8A5E0E; --c1s:#F3E7CE; --c2:#9A4A1C; --c2s:#F6E2D4; --c3:#62661A; --c3s:#ECEBD2; --c4:#7A4A2C; --c4s:#EFE3D9; }
+:root[data-visit="sleep"]{ --c1:#38548A; --c1s:#DFE6F3; --c2:#534696; --c2s:#E5E2F3; --c3:#1F6378; --c3s:#D9EAEF; --c4:#643F7E; --c4s:#ECE1F1; }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111213; --surface:#1A1C1D; --sunk:#151718; --ink:#E8EAEB; --muted:#A3A8AB; --line:#2E3133;
+    --c1:#72C5A8; --c1s:#1D3830; --c2:#7BB9D3; --c2s:#1B3340; --c3:#BFCB72; --c3s:#2F3519; --c4:#8BCB93; --c4s:#1E3622;
+    --warn:#EBA463; --warns:#3A2A18; --alert:#F28B83; --alerts:#3F1F1C;
+    --on-accent:#111213; --shadow:rgb(0 0 0 / 0.5);
+    color-scheme:dark;
+  }
+  :root:not([data-theme="light"])[data-visit="gyn"]{ --c1:#E58FB3; --c1s:#3C2230; --c2:#C9A0DC; --c2s:#2F2438; --c3:#EE9F8F; --c3s:#3D241F; --c4:#F08DA3; --c4s:#40202A; }
+  :root:not([data-theme="light"])[data-visit="digest"]{ --c1:#E3B55E; --c1s:#382D17; --c2:#EE9E6E; --c2s:#3D2719; --c3:#C9CC74; --c3s:#32331A; --c4:#D9A985; --c4s:#382A20; }
+  :root:not([data-theme="light"])[data-visit="sleep"]{ --c1:#93B1E3; --c1s:#1F2A3F; --c2:#B0A6EC; --c2s:#28243F; --c3:#7FC3D6; --c3s:#1A3540; --c4:#CDA2E6; --c4s:#33243D; }
+}
+:root[data-theme="dark"]{
+  --bg:#111213; --surface:#1A1C1D; --sunk:#151718; --ink:#E8EAEB; --muted:#A3A8AB; --line:#2E3133;
+  --c1:#72C5A8; --c1s:#1D3830; --c2:#7BB9D3; --c2s:#1B3340; --c3:#BFCB72; --c3s:#2F3519; --c4:#8BCB93; --c4s:#1E3622;
+  --warn:#EBA463; --warns:#3A2A18; --alert:#F28B83; --alerts:#3F1F1C;
+    --on-accent:#111213; --shadow:rgb(0 0 0 / 0.5);
+    color-scheme:dark;
+}
+:root[data-theme="dark"][data-visit="gyn"]{ --c1:#E58FB3; --c1s:#3C2230; --c2:#C9A0DC; --c2s:#2F2438; --c3:#EE9F8F; --c3s:#3D241F; --c4:#F08DA3; --c4s:#40202A; }
+:root[data-theme="dark"][data-visit="digest"]{ --c1:#E3B55E; --c1s:#382D17; --c2:#EE9E6E; --c2s:#3D2719; --c3:#C9CC74; --c3s:#32331A; --c4:#D9A985; --c4s:#382A20; }
+:root[data-theme="dark"][data-visit="sleep"]{ --c1:#93B1E3; --c1s:#1F2A3F; --c2:#B0A6EC; --c2s:#28243F; --c3:#7FC3D6; --c3s:#1A3540; --c4:#CDA2E6; --c4s:#33243D; }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:1.125rem;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+h1,h2,h3{text-wrap:balance}
+h1:focus,h2:focus{outline:none}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--c,var(--brand));outline-offset:2px}
+
+.screen{--c:var(--brand);--cs:var(--brand-s)}
+.screen[data-chapter="1"]{--c:var(--c1);--cs:var(--c1s)}
+.screen[data-chapter="2"]{--c:var(--c2);--cs:var(--c2s)}
+.screen[data-chapter="3"]{--c:var(--c3);--cs:var(--c3s)}
+.screen[data-chapter="4"]{--c:var(--c4);--cs:var(--c4s)}
+
+/* Header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top-in{max-width:900px;margin:0 auto;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:10px}
+.top-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.05rem var(--font-display);letter-spacing:.01em}
+.brand svg{width:26px;height:26px;color:var(--brand)}
+.mins{font:500 .82rem var(--font-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.seg{display:grid;gap:5px;min-width:0}
+.seg[data-chapter="1"]{--segc:var(--c1)}
+.seg[data-chapter="2"]{--segc:var(--c2)}
+.seg[data-chapter="3"]{--segc:var(--c3)}
+.seg[data-chapter="4"]{--segc:var(--c4)}
+.seg span{font-size:.74rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg.is-current span{color:var(--ink);font-weight:700}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar::after{content:"";display:block;height:100%;width:calc(var(--fill,0) * 100%);background:var(--segc);transition:width .45s ease}
+
+/* Page */
+.wrap{max-width:640px;margin:0 auto;padding-block:28px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap.wide{max-width:900px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,4.5vw,34px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--cs);color:var(--c);font-weight:700;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+h2.q{font-family:var(--font-display);font-weight:700;font-size:clamp(1.6rem,4.6vw,2.15rem);line-height:1.15;margin:14px 0 8px}
+.help{color:var(--muted);margin:0 0 22px;max-width:60ch}
+.fields{display:grid;gap:26px}
+.field{display:grid;gap:10px}
+.lbl{font-weight:700;font-size:1.05rem}
+.hint{font-size:.92rem;color:var(--muted);margin:0}
+textarea,input[type="text"],input[type="time"],input[type="date"],input[type="number"]{font:inherit;font-size:1.05rem;color:var(--ink);background:var(--sunk);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;width:100%;min-width:0}
+textarea{resize:vertical;min-height:7.5em;line-height:1.5}
+textarea:focus,input:focus{outline:none;border-color:var(--c);box-shadow:0 0 0 3px var(--cs)}
+.demo{display:inline-block;font:500 .74rem var(--font-mono);color:var(--muted);letter-spacing:.02em;margin-top:18px}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:46px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-size:1rem;transition:background .15s,border-color .15s}
+.chip:hover{border-color:var(--c)}
+.chip[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:var(--on-accent);font-weight:700}
+
+.tip{display:flex;gap:12px;align-items:flex-start;background:var(--cs);border-radius:10px;padding:12px 14px;font-size:.96rem}
+.tip svg{flex:none;width:20px;height:20px;margin-top:3px;color:var(--c)}
+
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn{min-height:50px;padding:13px 26px;border-radius:12px;border:none;background:var(--c);color:var(--on-accent);font-weight:700;font-size:1.05rem;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.btn svg{width:18px;height:18px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--c)}
+.link{background:none;border:none;color:var(--muted);cursor:pointer;padding:12px 4px;text-decoration:underline;text-underline-offset:3px;font-size:1rem}
+
+/* Yes/No */
+.yn{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line)}
+.yn:first-child{border-top:none;padding-top:0}
+.yn p{margin:0;flex:1 1 240px;min-width:0}
+.yn .chip{min-width:72px}
+
+/* Safety check */
+.checks{display:grid;gap:10px}
+.checks label{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer}
+.checks input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--alert)}
+.checks label.none input{accent-color:var(--c)}
+.alert{border:1.5px solid var(--alert);background:var(--alerts);border-radius:10px;padding:14px 16px;font-size:1rem}
+.alert strong{color:var(--alert)}
+
+/* Rows */
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:1.4fr .9fr 1.4fr;gap:8px}
+.row-head{display:grid;grid-template-columns:1.4fr .9fr 1.4fr;gap:8px;font-size:.82rem;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.add{justify-self:start}
+.meal{display:grid;grid-template-columns:7.5rem 7.5rem minmax(0,1fr);gap:10px;align-items:center}
+.meal .lbl{font-size:1rem}
+@media (max-width:560px){
+  .row{grid-template-columns:1fr 1fr}
+  .row input:first-child{grid-column:1/-1}
+  .row-head{display:none}
+  .meal{grid-template-columns:1fr 7.5rem}
+  .meal input[type="text"]{grid-column:1/-1}
+}
+
+/* Range */
+.range-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.range-out{font:700 1.5rem var(--font-display);color:var(--c);font-variant-numeric:tabular-nums}
+input[type="range"]{width:100%;accent-color:var(--c);height:34px}
+.range-ends{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+
+/* Milestone */
+.milestone{background:var(--cs);border-radius:22px;padding:clamp(28px,7vw,56px)}
+.milestone .done{font:500 .82rem var(--font-mono);color:var(--c);letter-spacing:.04em;text-transform:uppercase}
+.milestone h2{font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,6vw,2.8rem);line-height:1.08;margin:12px 0 14px}
+.milestone p{margin:0;max-width:52ch}
+.tick{width:64px;height:64px;color:var(--c)}
+.tick circle{fill:var(--surface)}
+.tick path{stroke-dasharray:40;stroke-dashoffset:0}
+.screen:not([hidden]) .tick path{animation:draw .6s .15s ease both}
+@keyframes draw{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
+.next-up{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.next-up small{display:block;font-size:.85rem;color:var(--muted)}
+.next-up b{font-family:var(--font-display);font-size:1.2rem}
+
+/* Preparing */
+.dots{display:flex;gap:8px;margin:22px 0}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--c);animation:pulse 1.2s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes pulse{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
+
+/* Welcome */
+.hero h1{font-family:var(--font-display);font-weight:700;font-size:clamp(2.3rem,7.5vw,3.6rem);line-height:1.04;letter-spacing:-.015em;margin:16px 0 16px}
+.lead{font-size:1.2rem;color:var(--muted);margin:0 0 28px;max-width:52ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.fact b{display:block;font-family:var(--font-display);font-size:1.35rem;line-height:1.2}
+.fact span{font-size:.9rem;color:var(--muted)}
+.gets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 28px}
+.get{border-radius:12px;padding:16px 18px;background:var(--sunk);border:1px solid var(--line)}
+.get b{display:block;margin-bottom:4px}
+.get p{margin:0;font-size:.95rem;color:var(--muted)}
+@media (max-width:560px){.facts{grid-template-columns:1fr}.gets{grid-template-columns:1fr}}
+
+/* Brief */
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.tabs{display:inline-flex;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.tab{border:none;background:transparent;color:var(--ink);padding:10px 16px;border-radius:9px;cursor:pointer;font-weight:700;font-size:.98rem;min-height:44px}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.tool-links{display:flex;gap:4px;flex-wrap:wrap}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:6px;box-shadow:0 24px 48px -28px var(--shadow);padding:clamp(20px,5vw,52px)}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px 28px;flex-wrap:wrap;padding-bottom:20px;border-bottom:2px solid var(--ink)}
+.sheet-head h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.7rem,4.5vw,2.3rem);line-height:1.1;margin:6px 0 0}
+.kind{font:500 .78rem var(--font-mono);color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.meta{font:400 .86rem var(--font-mono);color:var(--muted);display:grid;gap:3px;text-align:right}
+.meta b{font-family:var(--font-body);font-size:1.05rem;color:var(--ink)}
+@media (max-width:560px){.meta{text-align:left}}
+.sheet-body{display:grid;gap:34px;margin-top:26px}
+.sheet h3{font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:700}
+.glance{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.glance li{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:12px;align-items:baseline}
+.tag{justify-self:start;font-weight:700;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.tag.main{background:var(--c4s);color:var(--c4)}
+.tag.ongoing{background:var(--warns);color:var(--warn)}
+.tag.plan{background:var(--c2s);color:var(--c2)}
+.tag.note{background:var(--c3s);color:var(--c3)}
+@media (max-width:480px){.glance li{grid-template-columns:1fr;gap:4px}}
+blockquote{margin:0;padding:18px 22px;background:var(--sunk);border-radius:10px;font-size:1.1rem;font-style:italic}
+blockquote footer{font-style:normal;font-size:.85rem;color:var(--muted);margin-top:8px}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--line)}
+.tl li{position:relative;padding-top:28px;min-width:0}
+.tl li::before{content:"";position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:var(--surface);border:3px solid var(--muted)}
+.tl li.key::before{border-color:var(--c4);background:var(--c4)}
+.tl time{display:block;font:500 .8rem var(--font-mono);color:var(--muted)}
+.tl p{margin:4px 0 0;font-size:.95rem;line-height:1.4}
+@media (max-width:680px){
+  .tl{grid-template-columns:1fr;gap:16px}
+  .tl::before{left:7px;right:auto;top:8px;bottom:8px;width:2px;height:auto}
+  .tl li{padding-top:0;padding-left:32px}
+}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 40px}
+@media (max-width:680px){.cols{grid-template-columns:1fr}}
+.cols > section{min-width:0}
+.facts-dl{display:grid;grid-template-columns:minmax(7.5rem,auto) minmax(0,1fr);gap:8px 16px;margin:0;font-size:1rem;font-variant-numeric:tabular-nums}
+.facts-dl dt{color:var(--muted)}
+.facts-dl dd{margin:0}
+.facts-dl .hi{font-weight:700;color:var(--c4)}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.98rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 8px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.plain{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.gaps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.gaps li{border:1.5px dashed var(--line);border-radius:8px;padding:6px 12px;font-size:.93rem;color:var(--muted)}
+.sheet-foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted);display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}
+.patient{display:grid;gap:16px}
+.patient h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.7rem,4.5vw,2.3rem);line-height:1.1;margin:0}
+.patient h3{font-family:var(--font-display);font-size:1.3rem;margin:0 0 12px}
+.todo{display:grid;gap:10px}
+.todo label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.todo input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--brand)}
+.card.warnbox{background:var(--alerts);border-color:var(--alert)}
+.card.warnbox h3{color:var(--alert)}
+
+/* Landing stays neutral; only the chosen visit type and Start carry color */
+#s-welcome .eyebrow{background:transparent;color:var(--muted);border:1.5px solid var(--line)}
+#s-welcome .get{background:var(--surface)}
+.demo-note{margin:4px 0 0;font-size:.92rem;color:var(--muted)}
+.btn,.chip,.bar::after,.brand svg{transition:background-color .3s,border-color .3s,color .3s}
+
+/* Bulgarian: Cyrillic-capable faces */
+:root[lang="bg"]{--font-display:"Onest","Segoe UI",system-ui,sans-serif;--font-body:"Golos Text",Verdana,system-ui,sans-serif}
+
+/* Language switch */
+.top-right{display:flex;align-items:center;gap:10px}
+.lang{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:2px;background:var(--surface)}
+.lang-btn{border:none;background:transparent;color:var(--muted);font-weight:700;font-size:.8rem;letter-spacing:.04em;padding:6px 11px;border-radius:999px;cursor:pointer;min-height:32px}
+.lang-btn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+@media (max-width:440px){.brand-name{display:none}}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="top-row">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M20.5 11.5l-2.6 6.4-6.4 2.6 2.6-6.4z" fill="currentColor" stroke-linejoin="round"/></svg>
+        <span class="brand-name">Body Compass</span>
+      </div>
+      <div class="top-right">
+        <span class="mins" id="mins"></span>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="bg" aria-pressed="false" lang="bg">БГ</button>
+        </div>
+      </div>
+    </div>
+    <div class="progress" id="progress" hidden>
+      <div class="seg" data-chapter="1"><span>Why you're going</span><div class="bar"></div></div>
+      <div class="seg" data-chapter="2"><span>Health history</span><div class="bar"></div></div>
+      <div class="seg" data-chapter="3"><span>Daily life</span><div class="bar"></div></div>
+      <div class="seg" data-chapter="4"><span>Gynecology</span><div class="bar"></div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- WELCOME -->
+<section class="screen" id="s-welcome" data-chapter="0">
+  <div class="wrap hero">
+    <span class="eyebrow">Before your appointment</span>
+    <h1>Walk into your appointment prepared.</h1>
+    <p class="lead">Answer at home, at your own pace. You get a one-page summary your doctor can read in about two minutes, and a copy for yourself.</p>
+    <div class="facts">
+      <div class="fact"><b>About 12 min</b><span>Four short chapters</span></div>
+      <div class="fact"><b>One focus</b><span>Questions match your visit</span></div>
+      <div class="fact"><b>No diagnosis</b><span>Your words, organized</span></div>
+    </div>
+    <div class="field">
+      <span class="lbl" id="lbl-visit">What kind of visit are you preparing for?</span>
+      <div class="chips" id="visit" role="group" aria-labelledby="lbl-visit">
+        <button class="chip" type="button" data-visit="general" aria-pressed="false">General check-up</button>
+        <button class="chip" type="button" data-visit="gyn" aria-pressed="true">Gynecology</button>
+        <button class="chip" type="button" data-visit="digest" aria-pressed="false">Digestion</button>
+        <button class="chip" type="button" data-visit="sleep" aria-pressed="false">Sleep and energy</button>
+      </div>
+      <p class="demo-note" id="demo-note" hidden>In this demo, the questions and the example brief are written for a gynecology visit.</p>
+    </div>
+    <div class="gets">
+      <div class="get"><b>For your doctor</b><p>Reason for the visit, timeline, medicines, allergies, cycle details and your questions on one page.</p></div>
+      <div class="get"><b>For you</b><p>What to bring, what to note before the visit, and the questions you don't want to forget.</p></div>
+    </div>
+    <div class="nav">
+      <button class="btn" type="button" data-next>Start
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 4l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="btn ghost" type="button" data-goto="s-brief">See an example brief</button>
+    </div>
+    <span class="demo">Demo · filled with example answers for a fictional patient, Elena, 34</span>
+  </div>
+</section>
+
+<!-- CHAPTER 1 -->
+<section class="screen" id="s-concern" data-chapter="1" hidden>
+  <div class="wrap">
+    <div class="card">
+      <span class="eyebrow">Chapter 1 · Why you're going</span>
+      <h2 class="q">What's the main reason for your visit?</h2>
+      <p class="help">Write it the way you would say it to your doctor. Two or three sentences is enough.</p>
+      <div class="fields">
+        <div class="field">
+          <label class="lbl" for="concern">In your own words</label>
+          <textarea id="concern">My periods have become much heavier and more painful over the last 8 months. I'm tired all the time, even after a full night's sleep. We'd like to try for a baby next year and I want to know if something needs checking first.</textarea>
+        </div>
+        <div class="tip">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1" stroke-linecap="round"/></svg>
+          <span>Mention what worries you most. Your doctor reads this part first.</span>
+        </div>
+      </div>
+    </div>
+    <div class="nav"><button class="link" type="button" data-back>Back</button><button class="btn" type="button" data-next>Next</button></div>
+  </div>
+</section>
+
+<section class="screen" id="s-timeline" data-chapter="1" hidden>
+  <div class="wrap">
+    <div class="card">
+      <span class="eyebrow">Chapter 1 · Why you're going</span>
+      <h2 class="q">When did it start, and how has it changed?</h2>
+      <p class="help">Rough timing is fine. Doctors mostly need to know if it's new, old, or getting worse.</p>
+      <div class="fields">
+        <div class="field">
+          <span class="lbl" id="lbl-start">When did you first notice it?</span>
+          <div class="chips" role="group" aria-labelledby="lbl-start">
+            <button class="chip" type="button" aria-pressed="false">Under a month</button>
+            <button class="chip" type="button" aria-pressed="false">1–6 months</button>
+            <button class="chip" type="button" aria-pressed="true">6–12 months</button>
+            <button class="chip" type="button" aria-pressed="false">Over a year</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lbl" id="lbl-since">Since then it has…</span>
+          <div class="chips" role="group" aria-labelledby="lbl-since">
+            <button class="chip" type="button" aria-pressed="false">Got better</button>
+            <button class="chip" type="button" aria-pressed="false">Stayed the same</button>
+            <button class="chip" type="button" aria-pressed="true">Got worse</button>
+            <button class="chip" type="button" aria-pressed="false">Comes and goes</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="around">Did anything change in your life around that time?</label>
+          <textarea id="around">Changed jobs in February. More stress and later nights since then.</textarea>
+        </div>
+      </div>
+    </div>
+    <div class="nav"><button class="link" type="button" data-back>Back</button><button class="btn" type="button" data-next>Next</button></div>
+  </div>
+</section>
+
+<section class="screen" id="s-redflag" data-chapter="1" hidden>
+  <div class="wrap">
+    <div class="card">
+      <span class="eyebrow">Chapter 1 · Safety check</span>
+      <h2 class="q">Is any of this happening right now?</h2>
+      <p class="help">Some symptoms shouldn't wait for an appointment. Tick anything that applies today.</p>
+      <div class="checks">
+        <label><input type="checkbox" class="flag" id="f1"> Bleeding that soaks a pad or tampon every hour for two hours or more</label>
+        <label><input type="checkbox" class="flag" id="f2"> Sudden, severe pain in your belly or pelvis</label>
+        <label><input type="checkbox" class="flag" id="f3"> Fever together with pelvic pain</label>
+        <label><input type="checkbox" class="flag" id="f4"> Fainting, or feeling like you might faint</label>
+        <label><input type="checkbox" class="flag" id="f5"> A possible pregnancy with pain or bleeding</label>
+        <label class="none"><input type="checkbox" id="flag-none" checked> None of these</label>
+      </div>
+      <div class="alert" id="flag-alert" hidden style="margin-top:16px">
+        <strong>Please don't wait for this summary.</strong> Contact your doctor today. If it feels severe, call the emergency number 112.
+      </div>
+    </div>
+    <div class="nav"><button class="link" type="button" data-back>Back</button><button class="btn" type="button" data-next>Next</button></div>
+  </div>
+</section>
+
+<section class="screen" id="m1" data-chapter="1" hidden>
+  <div class="wrap">
+    <div class="milestone">
+      <svg class="tick" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><circle cx="32" cy="32" r="29" stroke-width="3"/><path d="M20 33l8 8 16-17" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p class="done" style="margin-top:18px">Chapter 1 of 4 complete</p>
+      <h2>The hardest part is done.</h2>
+      <p>Your doctor will now see why you're coming and how it started, in your own words. Most appointments spend the first five minutes getting to this point.</p>
+      <div class="next-up">
+        <div><small>Next up · about 4 minutes</small><b>Your health history</b></div>
+        <button class="btn" type="button" data-next>Continue</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 2 -->
+<section class="screen" id="s-meds" data-chapter="2" hidden>
+  <div class="wrap">
+    <div class="card">
+      <span class="eyebrow">Chapter 2 · Health history</span>
+      <h2 class="q">What do you take?</h2>
+      <p class="help">Medicines, supplements and the pill. If you don't know the dose, copy what's on the box.</p>
+      <div class="rows" id="meds">
+        <div class="row-head"><span>Name</span><span>Dose</span><span>How often</span></div>
+        <div class="row"><input type="text" id="med1n" aria-label="Name" value="Ibuprofen"><input type="text" id="med1d" aria-label="Dose" value="400 mg"><input type="text" id="med1f" aria-label="How often" value="As needed, days 1–2 of period"></div>
+        <div class="row"><input type="text" id="med2n" aria-label="Name" value="Iron (ferrous bisglycinate)"><input type="text" id="med2d" aria-label="Dose" value="25 mg"><input type="text" id="med2f" aria-label="How often" value="Daily, since September"></div>
+        <div class="row"><input type="text" id="med3n" aria-label="Name" value="Vitamin D3"><input type="text" id="med3d" aria-label="Dose" value="2000 IU"><input type="text" id="med3f" aria-label="How often" value="Daily"></div>
+        <button class="btn ghost add" type="button" data-add="meds">+ Add another</button>
+      </div>
+    </div>
+    <div class="nav"><button class="link" type="button" data-back>Back</button><button class="btn" type="button" data-next>Next</button></div>
+  </div>
+</section>
+
+<section class="screen" id="s-history" data-chapter="2" hidden>
+  <div class="wrap">
+    <div class="card">
+      <span class="eyebrow">Chapter 2 · Health history</span>
+      <h2 class="q">Allergies and past health</h2>
+      <p class="help">Doctors check these before anything else.</p>
+      <div class="fields">
+        <div class="field">
+          <label class="lbl" for="allergy">Allergies, and what happens</label>
+          <input type="text" id="allergy" value="Penicillin — skin rash (2015)">
+        </div>
+        <div class="field">
+          <label class="lbl" for="conditions">Diagnosed conditions and operations</label>
+          <textarea id="conditions">Low iron found in a blood test in 2023. Appendix removed in 2009.</textarea>
+        </div>
+        <div class="field">
+          <span class="lbl" id="lbl-family">Does anyone in your close family have…</span>
+          <div class="chips" data-multi role="group" aria-labelledby="lbl-family">
+            <button class="chip" type="button" aria-pressed="true">Endometriosis</button>
+            <button class="chip" type="button" aria-pressed="false">Fibroids</button>
+            <button class="chip" type="button" aria-pressed="true">Thyroid disease</button>
+            <button class="chip" type="button" aria-pressed="false">Diabetes</button>
+            <button class="chip" type="button" aria-pressed="false">Breast or ovarian cancer</button>
+            <button class="chip" type="button" aria-pressed="false">None I know of</button>
+          </div>
+          <label class="hint" for="who">Who? (optional)</label>
+          <input type="text" id="who" value="Mother: endometriosis. Aunt: thyroid.">
+        </div>
+      </div>
+    </div>
+    <div class="nav"><button class="link" type="button" data-back>Back</button><button class="btn" type="button" data-next>Next</button></div>
+  </div>
+</section>
+
+<section class="screen" id="m2" data-chapter="2" hidden>
+  <div class="wrap">
+    <div class="milestone">
+      <svg class="tick" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><circle cx="32" cy="32" r="29" stroke-width="3"/><path d="M20 33l8 8 16-17" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p class="done" style="margin-top:18px">Chapter 2 of 4 complete</p>
+      <h2>Your history is in.</h2>
+      <p>Medicines, allergies and family history are written down once, clearly. No need to remember them on the spot.</p>
+      <div class="next-up">
+        <div><small>Next up · about 3 minutes</small><b>Your daily life</b></div>
+        <button class="btn" type="button" data-next>Continue</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 3 -->
+<section class="screen" id="s-day" data-chapter="3" hidden>
+  <div class="wrap">
+    <div class="card">
+      <span class="eyebrow">Chapter 3 · Daily life</span>
+      <h2 class="q">A typical weekday</h2>
+      <p class="help">When you eat matters as much as what you eat. A rough picture is enough.</p>
+      <div class="rows">
+        <div class="meal"><span class="lbl">Breakfast</span><input type="time" id="t1" aria-label="Breakfast time" value="07:30"><input type="text" id="m1t" aria-label="Breakfast" value="Coffee, sometimes a croissant"></div>
+        <div class="meal"><span class="lbl">Lunch</span><input type="time" id="t2" aria-label="Lunch time" value="13:00"><input type="text" id="m2t" aria-label="Lunch" value="Salad or sandwich at work"></div>
+        <div class="meal"><span class="lbl">Snack</span><input type="time" id="t3" aria-label="Snack time" value="16:00"><input type="text" id="m3t" aria-label="Snack" value="Biscuits or fruit"></div>
+        <div class="meal"><span class="lbl">Dinner</span><input type="time" id="t4" aria-label="Dinner time" value="20:30"><input type="text" id="m4t" aria-label="Dinner" value="Home-cooked, often pasta or chicken"></div>
+        <div class="field" style="margin-top:6px">
+          <label class="lbl" for="drinks">Drinks during the day</label>
+          <input type="text" id="drinks" value="3 coffees, about 1 litre of water, wine at weekends">
+        </div>
+      </div>
+      <p class="hint" style="margin-top:18px">A weekend day comes next in the full version.</p>
+    </div>
+    <div class="nav"><button class="link" type="button" data-back>Back</button><button class="btn" type="button" data-next>Next</button></div>
+  </div>
+</section>
+
+<section class="screen" id="s-energy" data-chapter="3" hidden>
+  <div class="wrap">
+    <div class="card">
+      <span class="eyebrow">Chapter 3 · Daily life</span>
+      <h2 class="q">How is your energy?</h2>
+      <p class="help">Quick yes or no.</p>
+      <div>
+        <div class="yn"><p>Do you need more than 8 hours of sleep to feel okay?</p><div class="chips"><button class="chip" type="button" aria-pressed="true">Yes</button><button class="chip" type="button" aria-pressed="false">No</button></div></div>
+        <div class="yn"><p>Is it hard to get up in the morning?</p><div class="chips"><button class="chip" type="button" aria-pressed="true">Yes</button><button class="chip" type="button" aria-pressed="false">No</button></div></div>
+        <div class="yn"><p>Do you feel sleepy during the day?</p><div class="chips"><button class="chip" type="button" aria-pressed="true">Yes</button><button class="chip" type="button" aria-pressed="false">No</button></div></div>
+        <div class="yn"><p>Do you get dizzy when you stand up quickly?</p><div class="chips"><button class="chip" type="button" aria-pressed="true">Yes</button><button class="chip" type="button" aria-pressed="false">No</button></div></div>
+        <div class="yn"><p>Do you rely on coffee or sugar to get through the day?</p><div class="chips"><button class="chip" type="button" aria-pressed="true">Yes</button><button class="chip" type="button" aria-pressed="false">No</button></div></div>
+        <div class="yn"><p>Is it hard to concentrate?</p><div class="chips"><button class="chip" type="button" aria-pressed="false">Yes</button><button class="chip" type="button" aria-pressed="true">No</button></div></div>
+      </div>
+      <div class="fields" style="margin-top:24px">
+        <div class="field">
+          <span class="lbl" id="lbl-low">When is your energy lowest?</span>
+          <div class="chips" role="group" aria-labelledby="lbl-low">
+            <button class="chip" type="button" aria-pressed="false">Morning</button>
+            <button class="chip" type="button" aria-pressed="true">Early afternoon</button>
+            <button class="chip" type="button" aria-pressed="false">Evening</button>
+            <button class="chip" type="button" aria-pressed="false">It varies</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lbl">Usual sleep on weekdays</span>
+          <div class="meal" style="grid-template-columns:auto 7.5rem auto 7.5rem">
+            <label for="bed">Bed</label><input type="time" id="bed" value="23:30">
+            <label for="wake">Up</label><input type="time" id="wake" value="06:45">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav"><button class="link" type="button" data-back>Back</button><button class="btn" type="button" data-next>Next</button></div>
+  </div>
+</section>
+
+<section class="screen" id="m3" data-chapter="3" hidden>
+  <div class="wrap">
+    <div class="milestone">
+      <svg class="tick" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><circle cx="32" cy="32" r="29" stroke-width="3"/><path d="M20 33l8 8 16-17" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p class="done" style="margin-top:18px">Chapter 3 of 4 complete</p>
+      <h2>Your daily life is captured.</h2>
+      <p>This is the context doctors rarely have time to ask about. It helps them connect a symptom like tiredness to the rest of your day.</p>
+      <div class="next-up">
+        <div><small>Last chapter · about 3 minutes · chosen because you picked Gynecology</small><b>Gynecology focus</b></div>
+        <button class="btn" type="button" data-next>Continue</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 4 -->
+<section class="screen" id="s-cycle" data-chapter="4" hidden>
+  <div class="wrap">
+    <div class="card">
+      <span class="eyebrow">Chapter 4 · Gynecology</span>
+      <h2 class="q">Your cycle</h2>
+      <p class="help">Check your phone's period app if you use one.</p>
+      <div class="fields">
+        <div class="field">
+          <label class="lbl" for="lmp">First day of your last period</label>
+          <input type="date" id="lmp" value="2026-11-09" style="max-width:14rem">
+        </div>
+        <div class="field">
+          <span class="lbl" id="lbl-len">Days from one period to the next</span>
+          <div class="chips" role="group" aria-labelledby="lbl-len">
+            <button class="chip" type="button" aria-pressed="false">Under 21</button>
+            <button class="chip" type="button" aria-pressed="true">21–35</button>
+            <button class="chip" type="button" aria-pressed="false">Over 35</button>
+            <button class="chip" type="button" aria-pressed="false">Irregular</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lbl" id="lbl-flow">Bleeding on your heaviest day</span>
+          <div class="chips" role="group" aria-labelledby="lbl-flow">
+            <button class="chip" type="button" aria-pressed="false">Light</button>
+            <button class="chip" type="button" aria-pressed="false">Normal</button>
+            <button class="chip" type="button" aria-pressed="false">Heavy</button>
+            <button class="chip" type="button" aria-pressed="true">Very heavy</button>
+          </div>
+          <p class="hint">Very heavy means changing a pad or tampon every 1–2 hours.</p>
+        </div>
+        <div class="field">
+          <div class="range-head"><label class="lbl" for="pain">Pain on your worst day</label><output class="range-out" id="pain-out" for="pain">7 / 10</output></div>
+          <input type="range" id="pain" min="0" max="10" step="1" value="7">
+          <div class="range-ends"><span>No pain</span><span>Worst imaginable</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="nav"><button class="link" type="button" data-back>Back</button><button class="btn" type="button" data-next>Next</button></div>
+  </div>
+</section>
+
+<section class="screen" id="s-plans" data-chapter="4" hidden>
+  <div class="wrap">
+    <div class="card">
+      <span class="eyebrow">Chapter 4 · Gynecology</span>
+      <h2 class="q">Pregnancy and contraception</h2>
+      <p class="help">Answer only what you're comfortable with. You can skip any question.</p>
+      <div class="fields">
+        <div class="field"><span class="lbl" id="lbl-preg">Previous pregnancies</span>
+          <div class="chips" role="group" aria-labelledby="lbl-preg"><button class="chip" type="button" aria-pressed="true">None</button><button class="chip" type="button" aria-pressed="false">1</button><button class="chip" type="button" aria-pressed="false">2</button><button class="chip" type="button" aria-pressed="false">3 or more</button></div></div>
+        <div class="field"><span class="lbl" id="lbl-contra">Contraception now</span>
+          <div class="chips" role="group" aria-labelledby="lbl-contra"><button class="chip" type="button" aria-pressed="true">None</button><button class="chip" type="button" aria-pressed="false">Pill</button><button class="chip" type="button" aria-pressed="false">IUD / coil</button><button class="chip" type="button" aria-pressed="false">Condoms</button><button class="chip" type="button" aria-pressed="false">Other</button></div></div>
+        <div class="field"><span class="lbl" id="lbl-plan">Planning a pregnancy?</span>
+          <div class="chips" role="group" aria-labelledby="lbl-plan"><button class="chip" type="button" aria-pressed="false">Not planning</button><button class="chip" type="button" aria-pressed="true">Within 12 months</button><button class="chip" type="button" aria-pressed="false">Trying now</button></div></div>
+        <div class="field"><span class="lbl" id="lbl-smear">Last cervical screening (smear test)</span>
+          <div class="chips" role="group" aria-labelledby="lbl-smear"><button class="chip" type="button" aria-pressed="false">Within a year</button><button class="chip" type="button" aria-pressed="false">1–3 years ago</button><button class="chip" type="button" aria-pressed="false">Over 3 years ago</button><button class="chip" type="button" aria-pressed="true">Not sure</button></div></div>
+      </div>
+    </div>
+    <div class="nav"><button class="link" type="button" data-back>Back</button><button class="btn" type="button" data-next>Next</button></div>
+  </div>
+</section>
+
+<section class="screen" id="s-questions" data-chapter="4" hidden>
+  <div class="wrap">
+    <div class="card">
+      <span class="eyebrow">Chapter 4 · Gynecology</span>
+      <h2 class="q">What do you want to ask?</h2>
+      <p class="help">Appointments go fast. Questions written down get answered.</p>
+      <div class="rows" id="qs">
+        <input type="text" id="q1" aria-label="Question 1" value="Could the heavy bleeding explain why I'm so tired?">
+        <input type="text" id="q2" aria-label="Question 2" value="Is there anything I should check before trying to get pregnant?">
+        <input type="text" id="q3" aria-label="Question 3" value="Should I keep taking iron, and for how long?">
+        <button class="btn ghost add" type="button" data-add="qs">+ Add a question</button>
+      </div>
+    </div>
+    <div class="nav"><button class="link" type="button" data-back>Back</button><button class="btn" type="button" data-next>Create my brief</button></div>
+  </div>
+</section>
+
+<section class="screen" id="s-preparing" data-chapter="4" hidden>
+  <div class="wrap">
+    <div class="milestone">
+      <svg class="tick" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><circle cx="32" cy="32" r="29" stroke-width="3"/><path d="M20 33l8 8 16-17" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p class="done" style="margin-top:18px">All four chapters complete</p>
+      <h2>Putting your brief together.</h2>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p>AI arranges what you wrote into one page. It doesn't add diagnoses or treatments, and you can check and edit everything before your visit.</p>
+      <div class="next-up"><div><small>Usually takes under a minute</small><b>Your brief</b></div><button class="btn" type="button" data-goto="s-brief">Open my brief</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- BRIEF -->
+<section class="screen" id="s-brief" data-chapter="5" hidden>
+  <div class="wrap wide">
+    <div class="toolbar">
+      <div class="tabs" role="tablist" aria-label="Brief version">
+        <button class="tab" type="button" role="tab" id="tab-doctor" aria-selected="true" data-view="doctor">For the doctor</button>
+        <button class="tab" type="button" role="tab" id="tab-patient" aria-selected="false" data-view="patient">My copy</button>
+      </div>
+      <div class="tool-links">
+        <button class="link" type="button" data-goto="s-concern">Edit answers</button>
+        <button class="link" type="button" data-goto="s-welcome">Start over</button>
+      </div>
+    </div>
+
+    <article class="sheet" id="brief-doctor" role="tabpanel" aria-labelledby="tab-doctor">
+      <div class="sheet-head">
+        <div>
+          <span class="kind">Pre-visit brief · Gynecology</span>
+          <h2>Elena M., 34</h2>
+        </div>
+        <div class="meta">
+          <b>Prepared 27 Nov 2026</b>
+          <span>By the patient, at home</span>
+          <span>Read time ≈ 2 min</span>
+        </div>
+      </div>
+
+      <div class="sheet-body">
+        <section>
+          <h3>At a glance</h3>
+          <ul class="glance">
+            <li><span class="tag main">Main</span><span>Heavy, painful periods, worse over about 8 months. Very heavy flow (pad every 1–2 h), pain 7/10 on worst day.</span></li>
+            <li><span class="tag ongoing">Ongoing</span><span>Tiredness since about June. Started iron 25 mg herself in September, some improvement.</span></li>
+            <li><span class="tag plan">Plan</span><span>Wants to conceive within 12 months. No previous pregnancies, no contraception.</span></li>
+            <li><span class="tag note">Note</span><span>Low iron on a 2023 blood test. Mother has endometriosis.</span></li>
+          </ul>
+        </section>
+
+        <section>
+          <h3>In her own words</h3>
+          <blockquote>“My periods have become much heavier and more painful over the last 8 months. I'm tired all the time, even after a full night's sleep. We'd like to try for a baby next year and I want to know if something needs checking first.”
+            <footer>Written by the patient, unedited</footer>
+          </blockquote>
+        </section>
+
+        <section>
+          <h3>Timeline</h3>
+          <ol class="tl">
+            <li><time>Feb 2026</time><p>New job, more stress, later nights</p></li>
+            <li class="key"><time>Mar 2026</time><p>Periods noticeably heavier</p></li>
+            <li><time>Jun 2026</time><p>Constant tiredness noticed</p></li>
+            <li><time>Sep 2026</time><p>Started iron 25 mg daily</p></li>
+            <li class="key"><time>9 Nov 2026</time><p>Last period: 6 days, pain 7/10</p></li>
+          </ol>
+        </section>
+
+        <div class="cols">
+          <section>
+            <h3>Cycle</h3>
+            <dl class="facts-dl">
+              <dt>Last period</dt><dd>9 Nov 2026</dd>
+              <dt>Cycle length</dt><dd>21–35 days</dd>
+              <dt>Heaviest day</dt><dd class="hi">Very heavy</dd>
+              <dt>Worst pain</dt><dd class="hi">7 / 10</dd>
+              <dt>Pregnancies</dt><dd>None</dd>
+              <dt>Contraception</dt><dd>None</dd>
+              <dt>Last smear</dt><dd>Unknown</dd>
+            </dl>
+          </section>
+          <section>
+            <h3>Medicines and supplements</h3>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Name</th><th>Dose</th><th>When</th></tr></thead>
+                <tbody>
+                  <tr><td>Ibuprofen</td><td>400 mg</td><td>As needed, period days 1–2</td></tr>
+                  <tr><td>Iron (bisglycinate)</td><td>25 mg</td><td>Daily since Sep 2026</td></tr>
+                  <tr><td>Vitamin D3</td><td>2000 IU</td><td>Daily</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section>
+            <h3>Allergies and history</h3>
+            <dl class="facts-dl">
+              <dt>Allergy</dt><dd class="hi">Penicillin — skin rash (2015)</dd>
+              <dt>Conditions</dt><dd>Low iron, blood test 2023</dd>
+              <dt>Operations</dt><dd>Appendectomy, 2009</dd>
+              <dt>Family</dt><dd>Mother: endometriosis. Aunt: thyroid disease.</dd>
+            </dl>
+          </section>
+          <section>
+            <h3>Daily life</h3>
+            <dl class="facts-dl">
+              <dt>Sleep</dt><dd>23:30–06:45, about 7 h</dd>
+              <dt>Energy</dt><dd>Lowest early afternoon. 5 of 6 tiredness signs.</dd>
+              <dt>Meals</dt><dd>Breakfast often coffee only. Dinner 20:30.</dd>
+              <dt>Drinks</dt><dd>3 coffees, ~1 L water a day</dd>
+            </dl>
+          </section>
+        </div>
+
+        <section>
+          <h3>Her questions</h3>
+          <ol class="plain">
+            <li>Could the heavy bleeding explain why I'm so tired?</li>
+            <li>Is there anything I should check before trying to get pregnant?</li>
+            <li>Should I keep taking iron, and for how long?</li>
+          </ol>
+        </section>
+
+        <section>
+          <h3>Not reported</h3>
+          <ul class="gaps">
+            <li>No recent blood test results</li>
+            <li>Date of last smear test unknown</li>
+            <li>Weekend routine not filled in</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="sheet-foot">
+        <span>Patient-reported information, organized by AI. Not verified. Contains no diagnosis or treatment advice.</span>
+        <span>Body Compass</span>
+      </div>
+    </article>
+
+    <div class="patient" id="brief-patient" role="tabpanel" aria-labelledby="tab-patient" hidden>
+      <div class="card">
+        <span class="eyebrow">Your copy</span>
+        <h2 style="margin-top:14px">Your brief is ready.</h2>
+        <p class="help" style="margin:10px 0 0">Show the doctor's version on your phone at the start of the appointment. In the full version you'll also be able to send or download it.</p>
+      </div>
+      <div class="card">
+        <h3>What your doctor will see first</h3>
+        <ul class="plain">
+          <li>Your periods got heavier and more painful over about 8 months.</li>
+          <li>You've been tired since around June and started iron yourself.</li>
+          <li>You'd like to get pregnant within a year.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Before your appointment</h3>
+        <div class="todo">
+          <label><input type="checkbox" id="td1"> Note the first day of your next period</label>
+          <label><input type="checkbox" id="td2"> Bring the iron and vitamin D packs, or photos of them</label>
+          <label><input type="checkbox" id="td3"> Find your 2023 blood test result if you can</label>
+          <label><input type="checkbox" id="td4"> Check when your last smear test was</label>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Your questions</h3>
+        <ol class="plain">
+          <li>Could the heavy bleeding explain why I'm so tired?</li>
+          <li>Is there anything I should check before trying to get pregnant?</li>
+          <li>Should I keep taking iron, and for how long?</li>
+        </ol>
+      </div>
+      <div class="card warnbox">
+        <h3>Don't wait for the appointment if…</h3>
+        <ul class="plain">
+          <li>you soak a pad or tampon every hour for two hours or more</li>
+          <li>you have sudden, severe pain or you faint</li>
+        </ul>
+        <p style="margin:12px 0 0">Contact a doctor the same day, or call 112.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var screens = Array.prototype.slice.call(document.querySelectorAll('.screen'));
+  var segs = Array.prototype.slice.call(document.querySelectorAll('.seg'));
+  var progress = document.getElementById('progress');
+  var minsEl = document.getElementById('mins');
+  var perChapter = {1:3, 2:4, 3:3, 4:3};
+  var counts = {1:0, 2:0, 3:0, 4:0};
+  screens.forEach(function(s){ var c = +s.dataset.chapter; if (counts[c] !== undefined) counts[c]++; });
+  var current = 0, timer = null;
+
+  function byId(id){ for (var k = 0; k < screens.length; k++) if (screens[k].id === id) return k; return 0; }
+
+  function show(n){
+    current = Math.max(0, Math.min(screens.length - 1, n));
+    screens.forEach(function(s, k){ s.hidden = k !== current; });
+    var s = screens[current], ch = +s.dataset.chapter;
+    var inFlow = ch >= 1 && ch <= 4;
+    progress.hidden = !inFlow;
+    var remaining = 0;
+    segs.forEach(function(seg){
+      var c = +seg.dataset.chapter, frac;
+      if (ch === 0) frac = 0;
+      else if (ch === 5 || ch > c) frac = 1;
+      else if (ch < c) frac = 0;
+      else {
+        var idx = 0;
+        for (var k = 0; k <= current; k++) if (+screens[k].dataset.chapter === c) idx++;
+        frac = idx / counts[c];
+      }
+      seg.style.setProperty('--fill', frac);
+      seg.classList.toggle('is-current', c === ch);
+      remaining += perChapter[c] * (1 - frac);
+    });
+    lastCh = ch; lastRemaining = remaining;
+    renderMins();
+    window.scrollTo(0, 0);
+    var h = s.querySelector('h1, h2');
+    if (h) { h.setAttribute('tabindex', '-1'); try { h.focus({preventScroll: true}); } catch (e) {} }
+    clearTimeout(timer);
+    if (s.id === 's-preparing') timer = setTimeout(function(){ show(byId('s-brief')); }, 2600);
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('[data-next],[data-back],[data-goto]');
+    if (!t) return;
+    if (t.hasAttribute('data-next')) show(current + 1);
+    else if (t.hasAttribute('data-back')) show(current - 1);
+    else show(byId(t.getAttribute('data-goto')));
+  });
+
+  // Chips: single choice by default, multi when data-multi
+  Array.prototype.forEach.call(document.querySelectorAll('.chips'), function(g){
+    g.addEventListener('click', function(e){
+      var b = e.target.closest('.chip'); if (!b) return;
+      if (g.hasAttribute('data-multi')) {
+        b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      } else {
+        Array.prototype.forEach.call(g.querySelectorAll('.chip'), function(c){ c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+      }
+    });
+  });
+
+  // Visit type recolors the flow
+  var visitGroup = document.getElementById('visit');
+  var demoNote = document.getElementById('demo-note');
+  function setVisit(v){
+    document.documentElement.setAttribute('data-visit', v);
+    demoNote.hidden = v === 'gyn';
+  }
+  visitGroup.addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if (b) setVisit(b.dataset.visit);
+  });
+  setVisit('gyn');
+
+  // Safety check
+  var flags = Array.prototype.slice.call(document.querySelectorAll('.flag'));
+  var none = document.getElementById('flag-none');
+  var alertBox = document.getElementById('flag-alert');
+  function updateFlags(src){
+    if (src === none && none.checked) flags.forEach(function(f){ f.checked = false; });
+    if (src !== none && src.checked) none.checked = false;
+    alertBox.hidden = !flags.some(function(f){ return f.checked; });
+  }
+  flags.concat([none]).forEach(function(f){ f.addEventListener('change', function(){ updateFlags(f); }); });
+
+  // Pain slider
+  var pain = document.getElementById('pain'), painOut = document.getElementById('pain-out');
+  pain.addEventListener('input', function(){ painOut.textContent = pain.value + ' / 10'; });
+
+  // Add rows
+  var added = 0;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-add]'), function(btn){
+    btn.addEventListener('click', function(){
+      added++;
+      var list = document.getElementById(btn.getAttribute('data-add'));
+      var node;
+      if (list.id === 'meds') {
+        node = document.createElement('div'); node.className = 'row';
+        ['Name','Dose','How often'].forEach(function(l, k){
+          var inp = document.createElement('input'); inp.type = 'text'; inp.id = 'medx' + added + '-' + k;
+          inp.dataset.enAria = l; inp.dataset.enPh = l; inp.setAttribute('aria-label', t(l)); inp.placeholder = t(l);
+          node.appendChild(inp);
+        });
+      } else {
+        node = document.createElement('input'); node.type = 'text'; node.id = 'qx' + added;
+        node.dataset.enAria = 'New question'; node.dataset.enPh = 'Type your question';
+        node.setAttribute('aria-label', t('New question')); node.placeholder = t('Type your question');
+      }
+      list.insertBefore(node, btn);
+      var first = node.tagName === 'INPUT' ? node : node.querySelector('input');
+      first.focus();
+    });
+  });
+
+  // Brief tabs
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+      document.getElementById('brief-doctor').hidden = t.dataset.view !== 'doctor';
+      document.getElementById('brief-patient').hidden = t.dataset.view !== 'patient';
+    });
+  });
+
+  // ===== Language: English is written in the page; Bulgarian comes from this table =====
+  var BG = {
+    "Why you're going": "Защо отивате",
+    "Health history": "Здравна история",
+    "Daily life": "Ежедневие",
+    "Gynecology": "Гинекология",
+    "Language": "Език",
+    "Before your appointment": "Преди прегледа",
+    "Walk into your appointment prepared.": "Отидете на прегледа подготвени.",
+    "Answer at home, at your own pace. You get a one-page summary your doctor can read in about two minutes, and a copy for yourself.": "Отговорете у дома, в своето темпо. Получавате обобщение на една страница, което лекарят може да прочете за около две минути, и копие за себе си.",
+    "About 12 min": "Около 12 мин",
+    "Four short chapters": "Четири кратки части",
+    "One focus": "Един фокус",
+    "Questions match your visit": "Въпросите следват вида преглед",
+    "No diagnosis": "Без диагнози",
+    "Your words, organized": "Вашите думи, подредени",
+    "What kind of visit are you preparing for?": "За какъв преглед се подготвяте?",
+    "General check-up": "Общ преглед",
+    "Digestion": "Храносмилане",
+    "Sleep and energy": "Сън и енергия",
+    "For your doctor": "За лекаря",
+    "Reason for the visit, timeline, medicines, allergies, cycle details and your questions on one page.": "Причина за прегледа, хронология, лекарства, алергии, данни за цикъла и вашите въпроси на една страница.",
+    "For you": "За вас",
+    "What to bring, what to note before the visit, and the questions you don't want to forget.": "Какво да носите, какво да отбележите преди прегледа и въпросите, които не искате да забравите.",
+    "Start": "Започни",
+    "See an example brief": "Вижте примерно обобщение",
+    "Demo · filled with example answers for a fictional patient, Elena, 34": "Демо · попълнено с примерни отговори на измислена пациентка, Елена, 34 г.",
+
+    "Chapter 1 · Why you're going": "Част 1 · Защо отивате",
+    "What's the main reason for your visit?": "Каква е основната причина за прегледа?",
+    "Write it the way you would say it to your doctor. Two or three sentences is enough.": "Напишете го така, както бихте го казали на лекаря. Две-три изречения са достатъчни.",
+    "In your own words": "С ваши думи",
+    "My periods have become much heavier and more painful over the last 8 months. I'm tired all the time, even after a full night's sleep. We'd like to try for a baby next year and I want to know if something needs checking first.": "Менструациите ми станаха много по-обилни и болезнени през последните 8 месеца. Постоянно съм уморена, дори след цяла нощ сън. Искаме да опитаме за бебе догодина и искам да знам дали нещо трябва да се провери преди това.",
+    "Mention what worries you most. Your doctor reads this part first.": "Споменете какво ви тревожи най-много. Лекарят чете тази част първа.",
+    "Back": "Назад",
+    "Next": "Напред",
+    "When did it start, and how has it changed?": "Кога започна и как се промени?",
+    "Rough timing is fine. Doctors mostly need to know if it's new, old, or getting worse.": "Приблизително време е достатъчно. Лекарят иска да знае дали е ново, отдавнашно или се влошава.",
+    "When did you first notice it?": "Кога го забелязахте за първи път?",
+    "Under a month": "Преди под месец",
+    "1–6 months": "Преди 1–6 месеца",
+    "6–12 months": "Преди 6–12 месеца",
+    "Over a year": "Преди повече от година",
+    "Since then it has…": "Оттогава…",
+    "Got better": "Подобри се",
+    "Stayed the same": "Остана същото",
+    "Got worse": "Влоши се",
+    "Comes and goes": "Идва и си отива",
+    "Did anything change in your life around that time?": "Промени ли се нещо в живота ви по това време?",
+    "Changed jobs in February. More stress and later nights since then.": "Смених работата си през февруари. Оттогава имам повече стрес и лягам по-късно.",
+    "Chapter 1 · Safety check": "Част 1 · Проверка за безопасност",
+    "Is any of this happening right now?": "Случва ли се нещо от това в момента?",
+    "Some symptoms shouldn't wait for an appointment. Tick anything that applies today.": "Някои симптоми не бива да чакат часа при лекар. Отбележете всичко, което важи днес.",
+    "Bleeding that soaks a pad or tampon every hour for two hours or more": "Кървене, което напоява превръзка или тампон всеки час в продължение на два часа или повече",
+    "Sudden, severe pain in your belly or pelvis": "Внезапна, силна болка в корема или таза",
+    "Fever together with pelvic pain": "Температура заедно с болка в таза",
+    "Fainting, or feeling like you might faint": "Припадък или усещане, че ще припаднете",
+    "A possible pregnancy with pain or bleeding": "Възможна бременност с болка или кървене",
+    "None of these": "Нищо от изброеното",
+    "Please don't wait for this summary.": "Моля, не чакайте това обобщение.",
+    "Contact your doctor today. If it feels severe, call the emergency number 112.": "Свържете се с лекаря си още днес. Ако е силно, обадете се на спешния номер 112.",
+    "Chapter 1 of 4 complete": "Част 1 от 4 е готова",
+    "The hardest part is done.": "Най-трудното е зад вас.",
+    "Your doctor will now see why you're coming and how it started, in your own words. Most appointments spend the first five minutes getting to this point.": "Лекарят вече вижда защо идвате и как е започнало, с ваши думи. На повечето прегледи първите пет минути отиват точно за това.",
+    "Next up · about 4 minutes": "Следва · около 4 минути",
+    "Your health history": "Вашата здравна история",
+    "Continue": "Продължи",
+
+    "Chapter 2 · Health history": "Част 2 · Здравна история",
+    "What do you take?": "Какво приемате?",
+    "Medicines, supplements and the pill. If you don't know the dose, copy what's on the box.": "Лекарства, добавки и противозачатъчни. Ако не знаете дозата, препишете я от опаковката.",
+    "Name": "Име",
+    "Dose": "Доза",
+    "How often": "Колко често",
+    "When": "Кога",
+    "Ibuprofen": "Ибупрофен",
+    "400 mg": "400 мг",
+    "As needed, days 1–2 of period": "При нужда, 1–2 ден от цикъла",
+    "Iron (ferrous bisglycinate)": "Желязо (железен бисглицинат)",
+    "25 mg": "25 мг",
+    "Daily, since September": "Всеки ден, от септември",
+    "Vitamin D3": "Витамин D3",
+    "2000 IU": "2000 МЕ",
+    "Daily": "Всеки ден",
+    "+ Add another": "+ Добави още",
+    "Allergies and past health": "Алергии и минали заболявания",
+    "Doctors check these before anything else.": "Лекарите проверяват това преди всичко друго.",
+    "Allergies, and what happens": "Алергии и как реагирате",
+    "Penicillin — skin rash (2015)": "Пеницилин — кожен обрив (2015)",
+    "Diagnosed conditions and operations": "Поставени диагнози и операции",
+    "Low iron found in a blood test in 2023. Appendix removed in 2009.": "Ниско желязо в кръвно изследване през 2023 г. Премахнат апендикс през 2009 г.",
+    "Does anyone in your close family have…": "Има ли някой от близките ви роднини…",
+    "Endometriosis": "Ендометриоза",
+    "Fibroids": "Миома",
+    "Thyroid disease": "Заболяване на щитовидната жлеза",
+    "Diabetes": "Диабет",
+    "Breast or ovarian cancer": "Рак на гърдата или яйчниците",
+    "None I know of": "Не знам за такива",
+    "Who? (optional)": "Кой? (по желание)",
+    "Mother: endometriosis. Aunt: thyroid.": "Майка: ендометриоза. Леля: щитовидна жлеза.",
+    "Chapter 2 of 4 complete": "Част 2 от 4 е готова",
+    "Your history is in.": "Историята ви е попълнена.",
+    "Medicines, allergies and family history are written down once, clearly. No need to remember them on the spot.": "Лекарства, алергии и фамилна история са записани веднъж и ясно. Не е нужно да ги помните на място.",
+    "Next up · about 3 minutes": "Следва · около 3 минути",
+    "Your daily life": "Вашето ежедневие",
+
+    "Chapter 3 · Daily life": "Част 3 · Ежедневие",
+    "A typical weekday": "Типичен делничен ден",
+    "When you eat matters as much as what you eat. A rough picture is enough.": "Кога се храните е толкова важно, колкото и какво ядете. Приблизителна картина е достатъчна.",
+    "Breakfast": "Закуска",
+    "Lunch": "Обяд",
+    "Snack": "Междинно хранене",
+    "Dinner": "Вечеря",
+    "Breakfast time": "Час на закуската",
+    "Lunch time": "Час на обяда",
+    "Snack time": "Час на междинното хранене",
+    "Dinner time": "Час на вечерята",
+    "Coffee, sometimes a croissant": "Кафе, понякога кроасан",
+    "Salad or sandwich at work": "Салата или сандвич в офиса",
+    "Biscuits or fruit": "Бисквити или плод",
+    "Home-cooked, often pasta or chicken": "Домашна храна, често паста или пиле",
+    "Drinks during the day": "Напитки през деня",
+    "3 coffees, about 1 litre of water, wine at weekends": "3 кафета, около 1 литър вода, вино през уикенда",
+    "A weekend day comes next in the full version.": "В пълната версия следва и почивен ден.",
+    "How is your energy?": "Как е енергията ви?",
+    "Quick yes or no.": "Бързо: да или не.",
+    "Do you need more than 8 hours of sleep to feel okay?": "Нуждаете ли се от повече от 8 часа сън, за да се чувствате добре?",
+    "Is it hard to get up in the morning?": "Трудно ли ви е да ставате сутрин?",
+    "Do you feel sleepy during the day?": "Сънливи ли сте през деня?",
+    "Do you get dizzy when you stand up quickly?": "Вие ли ви се свят, когато се изправите рязко?",
+    "Do you rely on coffee or sugar to get through the day?": "Разчитате ли на кафе или захар, за да изкарате деня?",
+    "Is it hard to concentrate?": "Трудно ли ви е да се концентрирате?",
+    "Yes": "Да",
+    "No": "Не",
+    "When is your energy lowest?": "Кога енергията ви е най-ниска?",
+    "Morning": "Сутрин",
+    "Early afternoon": "Ранен следобед",
+    "Evening": "Вечер",
+    "It varies": "Различно е",
+    "Usual sleep on weekdays": "Обичаен сън в делнични дни",
+    "Bed": "Лягане",
+    "Up": "Ставане",
+    "Chapter 3 of 4 complete": "Част 3 от 4 е готова",
+    "Your daily life is captured.": "Ежедневието ви е описано.",
+    "This is the context doctors rarely have time to ask about. It helps them connect a symptom like tiredness to the rest of your day.": "Това е контекстът, за който лекарите рядко имат време да питат. Помага им да свържат симптом като умората с останалата част от деня ви.",
+    "Last chapter · about 3 minutes · chosen because you picked Gynecology": "Последна част · около 3 минути · избрана, защото посочихте Гинекология",
+    "Gynecology focus": "Фокус: гинекология",
+
+    "Chapter 4 · Gynecology": "Част 4 · Гинекология",
+    "Your cycle": "Вашият цикъл",
+    "Check your phone's period app if you use one.": "Погледнете приложението за цикъла в телефона си, ако ползвате такова.",
+    "First day of your last period": "Първи ден на последната менструация",
+    "Days from one period to the next": "Дни от една менструация до следващата",
+    "Under 21": "Под 21",
+    "Over 35": "Над 35",
+    "Irregular": "Нередовен",
+    "Bleeding on your heaviest day": "Кървене в най-обилния ден",
+    "Light": "Слабо",
+    "Normal": "Нормално",
+    "Heavy": "Обилно",
+    "Very heavy": "Много обилно",
+    "Very heavy means changing a pad or tampon every 1–2 hours.": "Много обилно означава смяна на превръзка или тампон на всеки 1–2 часа.",
+    "Pain on your worst day": "Болка в най-тежкия ден",
+    "No pain": "Без болка",
+    "Worst imaginable": "Най-силната възможна",
+    "Pregnancy and contraception": "Бременност и контрацепция",
+    "Answer only what you're comfortable with. You can skip any question.": "Отговорете само на това, което ви е удобно. Можете да пропуснете всеки въпрос.",
+    "Previous pregnancies": "Предишни бременности",
+    "None": "Няма",
+    "3 or more": "3 или повече",
+    "Contraception now": "Контрацепция в момента",
+    "Pill": "Хапчета",
+    "IUD / coil": "Спирала",
+    "Condoms": "Презервативи",
+    "Other": "Друго",
+    "Planning a pregnancy?": "Планирате ли бременност?",
+    "Not planning": "Не планирам",
+    "Within 12 months": "До 12 месеца",
+    "Trying now": "Опитваме в момента",
+    "Last cervical screening (smear test)": "Последна цитонамазка",
+    "Within a year": "През последната година",
+    "1–3 years ago": "Преди 1–3 години",
+    "Over 3 years ago": "Преди повече от 3 години",
+    "Not sure": "Не съм сигурна",
+    "What do you want to ask?": "Какво искате да попитате?",
+    "Appointments go fast. Questions written down get answered.": "Прегледите минават бързо. Записаните въпроси получават отговор.",
+    "Could the heavy bleeding explain why I'm so tired?": "Може ли обилното кървене да обяснява умората ми?",
+    "Is there anything I should check before trying to get pregnant?": "Трябва ли да проверя нещо, преди да опитаме за бременност?",
+    "Should I keep taking iron, and for how long?": "Да продължа ли да пия желязо и колко дълго?",
+    "Question 1": "Въпрос 1",
+    "Question 2": "Въпрос 2",
+    "Question 3": "Въпрос 3",
+    "New question": "Нов въпрос",
+    "Type your question": "Напишете въпроса си",
+    "+ Add a question": "+ Добави въпрос",
+    "Create my brief": "Създай обобщението",
+    "All four chapters complete": "Всички четири части са готови",
+    "Putting your brief together.": "Подготвяме вашето обобщение.",
+    "AI arranges what you wrote into one page. It doesn't add diagnoses or treatments, and you can check and edit everything before your visit.": "AI подрежда написаното от вас на една страница. Не добавя диагнози или лечение, а вие можете да проверите и редактирате всичко преди прегледа.",
+    "Usually takes under a minute": "Обикновено отнема под минута",
+    "Your brief": "Вашето обобщение",
+    "Open my brief": "Отвори обобщението",
+
+    "Brief version": "Версия на обобщението",
+    "For the doctor": "За лекаря",
+    "My copy": "Моето копие",
+    "Edit answers": "Редактирай отговорите",
+    "Start over": "Започни отначало",
+    "Pre-visit brief · Gynecology": "Обобщение преди преглед · Гинекология",
+    "Elena M., 34": "Елена М., 34 г.",
+    "Prepared 27 Nov 2026": "Подготвено на 27.11.2026",
+    "By the patient, at home": "От пациентката, у дома",
+    "Read time ≈ 2 min": "Време за четене ≈ 2 мин",
+    "At a glance": "Накратко",
+    "Main": "Основно",
+    "Ongoing": "Текущо",
+    "Plan": "План",
+    "Note": "Бележка",
+    "Heavy, painful periods, worse over about 8 months. Very heavy flow (pad every 1–2 h), pain 7/10 on worst day.": "Обилна, болезнена менструация, влошаваща се от около 8 месеца. Много обилно кървене (превръзка на всеки 1–2 ч), болка 7/10 в най-тежкия ден.",
+    "Tiredness since about June. Started iron 25 mg herself in September, some improvement.": "Умора от около юни. Сама е започнала желязо 25 мг през септември, с известно подобрение.",
+    "Wants to conceive within 12 months. No previous pregnancies, no contraception.": "Желае бременност до 12 месеца. Без предишни бременности, без контрацепция.",
+    "Low iron on a 2023 blood test. Mother has endometriosis.": "Ниско желязо в изследване от 2023 г. Майка ѝ има ендометриоза.",
+    "In her own words": "С нейни думи",
+    "“My periods have become much heavier and more painful over the last 8 months. I'm tired all the time, even after a full night's sleep. We'd like to try for a baby next year and I want to know if something needs checking first.”": "„Менструациите ми станаха много по-обилни и болезнени през последните 8 месеца. Постоянно съм уморена, дори след цяла нощ сън. Искаме да опитаме за бебе догодина и искам да знам дали нещо трябва да се провери преди това.“",
+    "Written by the patient, unedited": "Написано от пациентката, без редакция",
+    "Timeline": "Хронология",
+    "Feb 2026": "февр. 2026",
+    "Mar 2026": "март 2026",
+    "Jun 2026": "юни 2026",
+    "Sep 2026": "септ. 2026",
+    "9 Nov 2026": "9 ноем. 2026",
+    "New job, more stress, later nights": "Нова работа, повече стрес, по-късно лягане",
+    "Periods noticeably heavier": "Менструациите стават осезаемо по-обилни",
+    "Constant tiredness noticed": "Забелязва постоянна умора",
+    "Started iron 25 mg daily": "Започва желязо 25 мг дневно",
+    "Last period: 6 days, pain 7/10": "Последна менструация: 6 дни, болка 7/10",
+    "Cycle": "Цикъл",
+    "Last period": "Последна менструация",
+    "Cycle length": "Дължина на цикъла",
+    "21–35 days": "21–35 дни",
+    "Heaviest day": "Най-обилен ден",
+    "Worst pain": "Най-силна болка",
+    "Pregnancies": "Бременности",
+    "Contraception": "Контрацепция",
+    "Last smear": "Последна цитонамазка",
+    "Unknown": "Неизвестно",
+    "Medicines and supplements": "Лекарства и добавки",
+    "As needed, period days 1–2": "При нужда, 1–2 ден от цикъла",
+    "Iron (bisglycinate)": "Желязо (бисглицинат)",
+    "Daily since Sep 2026": "Всеки ден от септ. 2026",
+    "Allergies and history": "Алергии и история",
+    "Allergy": "Алергия",
+    "Conditions": "Заболявания",
+    "Low iron, blood test 2023": "Ниско желязо, изследване 2023",
+    "Operations": "Операции",
+    "Appendectomy, 2009": "Апендектомия, 2009",
+    "Family": "Фамилна история",
+    "Mother: endometriosis. Aunt: thyroid disease.": "Майка: ендометриоза. Леля: заболяване на щитовидната жлеза.",
+    "Sleep": "Сън",
+    "23:30–06:45, about 7 h": "23:30–06:45, около 7 ч",
+    "Energy": "Енергия",
+    "Lowest early afternoon. 5 of 6 tiredness signs.": "Най-ниска в ранния следобед. 5 от 6 признака на умора.",
+    "Meals": "Хранене",
+    "Breakfast often coffee only. Dinner 20:30.": "Закуската често е само кафе. Вечеря в 20:30.",
+    "Drinks": "Напитки",
+    "3 coffees, ~1 L water a day": "3 кафета, ~1 л вода на ден",
+    "Her questions": "Нейните въпроси",
+    "Not reported": "Не е посочено",
+    "No recent blood test results": "Няма скорошни кръвни изследвания",
+    "Date of last smear test unknown": "Датата на последната цитонамазка е неизвестна",
+    "Weekend routine not filled in": "Почивният ден не е попълнен",
+    "Patient-reported information, organized by AI. Not verified. Contains no diagnosis or treatment advice.": "Информация от пациентката, подредена от AI. Непроверена. Не съдържа диагноза или препоръки за лечение.",
+    "Your copy": "Вашето копие",
+    "Your brief is ready.": "Обобщението е готово.",
+    "Show the doctor's version on your phone at the start of the appointment. In the full version you'll also be able to send or download it.": "Покажете версията за лекаря от телефона си в началото на прегледа. В пълната версия ще можете и да я изпратите или изтеглите.",
+    "What your doctor will see first": "Какво ще види лекарят първо",
+    "Your periods got heavier and more painful over about 8 months.": "Менструациите ви станаха по-обилни и болезнени за около 8 месеца.",
+    "You've been tired since around June and started iron yourself.": "Уморена сте от около юни и сама започнахте желязо.",
+    "You'd like to get pregnant within a year.": "Искате да забременеете до година.",
+    "Note the first day of your next period": "Отбележете първия ден на следващата менструация",
+    "Bring the iron and vitamin D packs, or photos of them": "Носете опаковките на желязото и витамин D или снимки от тях",
+    "Find your 2023 blood test result if you can": "Намерете резултата от кръвното изследване от 2023 г., ако можете",
+    "Check when your last smear test was": "Проверете кога е била последната ви цитонамазка",
+    "Your questions": "Вашите въпроси",
+    "Don't wait for the appointment if…": "Не чакайте прегледа, ако…",
+    "you soak a pad or tampon every hour for two hours or more": "напоявате превръзка или тампон всеки час в продължение на два часа или повече",
+    "you have sudden, severe pain or you faint": "имате внезапна, силна болка или припаднете",
+    "Contact a doctor the same day, or call 112.": "Свържете се с лекар още същия ден или се обадете на 112.",
+    "Example brief": "Примерно обобщение",
+    "Almost done": "Почти готово",
+    "In this demo, the questions and the example brief are written for a gynecology visit.": "В това демо въпросите и примерното обобщение са за гинекологичен преглед."
+  };
+
+  var lang = 'en';
+  function t(s){ return lang === 'bg' && BG[s] ? BG[s] : s; }
+  var lastCh = 0, lastRemaining = 0;
+  function renderMins(){
+    if (lastCh === 0) minsEl.textContent = t('About 12 min');
+    else if (lastCh === 5) minsEl.textContent = t('Example brief');
+    else if (lastRemaining < 0.5) minsEl.textContent = t('Almost done');
+    else {
+      var n = Math.max(1, Math.round(lastRemaining));
+      minsEl.textContent = lang === 'bg' ? 'Остават около ' + n + ' мин' : 'About ' + n + ' min left';
+    }
+  }
+
+  // Remember the English text of everything that has a translation
+  var textNodes = [];
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+  var tn;
+  while ((tn = walker.nextNode())) {
+    var par = tn.parentNode;
+    if (!par || par.closest('script, style, textarea')) continue;
+    var key = tn.nodeValue.trim();
+    if (key && BG[key]) textNodes.push({ node: tn, en: tn.nodeValue, key: key });
+  }
+  var valueEls = Array.prototype.filter.call(document.querySelectorAll('input[type="text"], textarea'), function(el){ return !!BG[el.value.trim()]; });
+  valueEls.forEach(function(el){ el.dataset.enVal = el.value; });
+  Array.prototype.forEach.call(document.querySelectorAll('[aria-label]'), function(el){ el.dataset.enAria = el.getAttribute('aria-label'); });
+  Array.prototype.forEach.call(document.querySelectorAll('[placeholder]'), function(el){ el.dataset.enPh = el.getAttribute('placeholder'); });
+
+  function setLang(l){
+    lang = l;
+    document.documentElement.lang = l;
+    textNodes.forEach(function(x){ x.node.nodeValue = l === 'bg' ? x.en.replace(x.key, function(){ return BG[x.key]; }) : x.en; });
+    valueEls.forEach(function(el){
+      var en = el.dataset.enVal, bg = BG[en.trim()];
+      if (l === 'bg' && el.value === en) el.value = bg;
+      else if (l === 'en' && el.value === bg) el.value = en;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-en-aria]'), function(el){ el.setAttribute('aria-label', t(el.dataset.enAria)); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-en-ph]'), function(el){ el.setAttribute('placeholder', t(el.dataset.enPh)); });
+    Array.prototype.forEach.call(document.querySelectorAll('.lang-btn'), function(b){ b.setAttribute('aria-pressed', b.dataset.lang === l ? 'true' : 'false'); });
+    renderMins();
+    try { localStorage.setItem('bc-lang', l); } catch (e) {}
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.lang-btn'), function(b){
+    b.addEventListener('click', function(){ setLang(b.dataset.lang); });
+  });
+
+  var saved = 'en';
+  try { saved = localStorage.getItem('bc-lang') || 'en'; } catch (e) {}
+  document.documentElement.lang = 'en';
+  show(0);
+  if (saved === 'bg') setLang('bg');
+})();
+</script>
+
+</body>
 </html>
