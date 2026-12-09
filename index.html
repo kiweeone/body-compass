@@ -10,7 +10,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Golos+Text:wght@400;700&family=Onest:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Sofia+Sans+Semi+Condensed:wght@700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: one focus per screen — a single card column under a four-chapter progress rail; the result is a paper-like brief sheet. */
 :root{
@@ -21,8 +21,8 @@
   --alert:#B3261E; --alerts:#FBE3E1;
   --on-accent:#FFFFFF;
   --shadow:rgb(20 22 24 / 0.18);
-  --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
-  --font-body:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;
+  --font-display:"Sofia Sans Semi Condensed","Sofia Sans","Segoe UI",system-ui,sans-serif;
+  --font-body:"Sofia Sans","Segoe UI",system-ui,sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --r:14px;
 }
@@ -171,7 +171,7 @@ input[type="range"]{width:100%;accent-color:var(--c);height:34px}
 @keyframes pulse{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
 
 /* Welcome */
-.hero h1{font-family:var(--font-display);font-weight:700;font-size:clamp(2.3rem,7.5vw,3.6rem);line-height:1.04;letter-spacing:-.015em;margin:16px 0 16px}
+.hero h1{font-family:var(--font-display);font-weight:800;font-size:clamp(2.3rem,7.5vw,3.6rem);line-height:1.04;letter-spacing:-.015em;margin:16px 0 16px}
 .lead{font-size:1.2rem;color:var(--muted);margin:0 0 28px;max-width:52ch}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:28px}
 .fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
@@ -250,8 +250,6 @@ th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
 .demo-note{margin:4px 0 0;font-size:.92rem;color:var(--muted)}
 .btn,.chip,.bar::after,.brand svg{transition:background-color .3s,border-color .3s,color .3s}
 
-/* Bulgarian: Cyrillic-capable faces */
-:root[lang="bg"]{--font-display:"Onest","Segoe UI",system-ui,sans-serif;--font-body:"Golos Text",Verdana,system-ui,sans-serif}
 
 /* Language switch */
 .top-right{display:flex;align-items:center;gap:10px}
@@ -265,6 +263,260 @@ th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
 .lang-btn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 @media (max-width:440px){.brand-name{display:none}}
 
+/* ===== Layout pass: big blocks, one level of nesting, numbered flow ===== */
+body{font-size:1.2rem}
+.wrap{padding-block:32px 0}
+.screen:not(#s-brief) .wrap > .card{background:none;border:0;padding:0}
+h2.q{font-size:clamp(2rem,6vw,2.7rem);line-height:1.1;margin:16px 0 10px}
+.help{font-size:1.12rem;margin-bottom:28px}
+.fields{gap:34px}
+.lbl{font-size:1.15rem}
+textarea,input[type="text"],input[type="time"],input[type="date"],input[type="number"]{background:var(--surface);font-size:1.12rem;padding:14px 16px;border-radius:12px}
+
+/* Options become large tappable blocks */
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.chip{min-height:58px;border-radius:14px;padding:14px 18px;font-size:1.08rem;text-align:left;display:flex;align-items:center;gap:12px;border-width:2px}
+.chip::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);background:var(--surface)}
+[data-multi] .chip::before{border-radius:6px}
+.chip[aria-pressed="true"]::before{border-color:var(--on-accent);background:var(--on-accent);box-shadow:inset 0 0 0 4px var(--c)}
+.yn{padding:18px 0}
+.yn .chips{display:flex;gap:10px}
+.yn .chip{min-width:88px;justify-content:center}
+.yn .chip::before{display:none}
+.checks label{padding:18px 18px;border-radius:14px;border-width:2px;font-size:1.1rem}
+
+/* Back / Next stay within reach at the bottom of the screen */
+.wrap > .nav{position:sticky;bottom:0;z-index:4;margin-top:28px;padding-block:18px calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,transparent,var(--bg) 35%)}
+.btn{min-height:58px;padding:15px 30px;border-radius:14px;font-size:1.12rem}
+@media (max-width:560px){.wrap > .nav .btn{flex:1 1 auto;justify-content:center}}
+
+/* Header: numbered chapters */
+.seg b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--line);color:var(--ink);font-size:.68rem;margin-right:4px;vertical-align:1px}
+.seg.is-current b{background:var(--segc);color:var(--on-accent)}
+.seg b{font-size:11px}
+@media (max-width:560px){.seg span{font-size:0}.seg b{margin-right:0}}
+
+/* Landing */
+.hero-block{padding-block:12px 8px}
+.hero-block h1{font-family:var(--font-display);font-weight:800;font-size:clamp(2.6rem,9vw,4.4rem);line-height:1.02;letter-spacing:-.01em;margin:10px 0 18px;max-width:14ch}
+.kicker{margin:0;font-weight:700;font-size:1rem;color:var(--muted)}
+.hero-cta{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;margin-top:28px}
+.hero-cta .note{color:var(--muted);font-size:1rem}
+.block{margin-top:56px}
+.block-title{font-family:var(--font-display);font-weight:800;font-size:clamp(1.7rem,5vw,2.2rem);line-height:1.1;margin:0 0 20px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.steps li{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.steps b{display:block;font-size:1.2rem;margin-bottom:4px}
+.steps p{margin:0;color:var(--muted);font-size:1.05rem}
+.step-n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:800 1.25rem var(--font-display)}
+@media (max-width:680px){.steps{grid-template-columns:1fr}}
+.visit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.visit-grid .chip{min-height:76px;font-size:1.15rem;font-weight:700;border-radius:18px}
+.visit-grid .chip::before{width:16px;height:16px;border:0;background:var(--dot);box-shadow:none}
+.visit-grid .chip[aria-pressed="true"]::before{background:var(--on-accent);box-shadow:none}
+.visit-grid [data-visit="general"],.visit-grid [data-topic-pick="general"]{--dot:#2F8A6E}.visit-grid [data-visit="gyn"],.visit-grid [data-topic-pick="gyn"]{--dot:#B8547D}
+.visit-grid [data-visit="digest"],.visit-grid [data-topic-pick="digest"]{--dot:#B8841F}.visit-grid [data-visit="sleep"],.visit-grid [data-topic-pick="sleep"]{--dot:#5874B0}
+#s-welcome .gets{margin:0;gap:12px}
+#s-welcome .get{border-radius:18px;padding:24px}
+#s-welcome .get b{font-size:1.2rem;margin-bottom:6px}
+#s-welcome .get p{font-size:1.05rem}
+#s-welcome .demo{margin-top:6px}
+
+/* Milestones: where you are in the flow */
+.roadmap{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:8px}
+.roadmap li{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;background:var(--surface);font-weight:700}
+.roadmap .rn{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.9rem;background:var(--line);color:var(--ink)}
+.roadmap .r-done .rn{background:var(--c);color:var(--on-accent)}
+.roadmap .r-next{outline:2px solid var(--c)}
+.roadmap .r-later{opacity:.6}
+.roadmap .st{margin-left:auto;font-weight:400;font-size:.92rem;color:var(--muted)}
+
+/* ===== Two-sided platform: home, doctor view, patient invite, account ===== */
+:root{--ok:#2E7D4F;--oks:#DDF0E4;--info:#2F5DA0;--infos:#E0E9F6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ok:#7FD3A0;--oks:#1B3426;--info:#93B1E3;--infos:#1F2A3F}}
+:root[data-theme="dark"]{--ok:#7FD3A0;--oks:#1B3426;--info:#93B1E3;--infos:#1F2A3F}
+
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:32px}
+.role{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:10px;align-content:start}
+.role h2{font-family:var(--font-display);font-weight:800;font-size:1.7rem;line-height:1.1;margin:0}
+.role p{margin:0 0 8px;color:var(--muted)}
+.role .btn{justify-self:start}
+@media (max-width:680px){.roles{grid-template-columns:1fr}}
+.promise{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.promise li{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;font-weight:700}
+@media (max-width:680px){.promise{grid-template-columns:1fr}}
+.small-note{margin:12px 0 0;color:var(--muted);font-size:1rem}
+.back-link{background:none;border:0;color:var(--muted);cursor:pointer;padding:8px 0;font-size:1.05rem;text-decoration:underline;text-underline-offset:3px}
+
+/* Doctor view */
+.doc-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:8px 0 22px}
+.doc-top h2{font-family:var(--font-display);font-weight:800;font-size:clamp(2rem,6vw,2.7rem);line-height:1.05;margin:4px 0 6px}
+.doc-top p{margin:0;color:var(--muted)}
+.counts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.9rem;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.ready{background:var(--oks);color:var(--ok)}
+.pill.progress{background:var(--warns);color:var(--warn)}
+.pill.sent{background:var(--infos);color:var(--info)}
+.pill.notsent{background:var(--sunk);color:var(--muted);border:1px solid var(--line)}
+.appts{display:grid;gap:12px}
+.appt{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:grid;grid-template-columns:7.5rem minmax(0,1fr) auto;gap:8px 20px;align-items:center}
+.appt .when b{display:block;font:800 1.5rem var(--font-display);font-variant-numeric:tabular-nums}
+.appt .when span{color:var(--muted);font-size:1rem}
+.appt .who b{display:block;font-size:1.2rem}
+.appt .who span{color:var(--muted);font-size:1rem}
+.appt .act{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.appt .btn{min-height:48px;padding:11px 20px;font-size:1rem}
+.appt .linkbox{grid-column:1/-1}
+@media (max-width:680px){.appt{grid-template-columns:1fr}.appt .act{justify-content:flex-start}}
+.linkbox{background:var(--sunk);border:1px dashed var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:10px}
+.linkrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.linkrow code{font:500 1rem var(--font-mono);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere;flex:1 1 220px}
+.linkbox p{margin:0;font-size:.95rem;color:var(--muted)}
+.newappt{background:var(--surface);border:2px solid var(--c);border-radius:20px;padding:24px;margin-bottom:16px;display:grid;gap:22px}
+.newappt h3{font-family:var(--font-display);font-size:1.5rem;margin:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}}
+
+/* Patient invite, code, consent */
+.appt-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px 26px;display:grid;gap:4px;margin:8px 0 28px}
+.appt-card small{color:var(--muted);font-size:1rem}
+.appt-card b{font:800 clamp(1.5rem,5vw,1.9rem) var(--font-display);line-height:1.15}
+.code-input{font:700 2rem var(--font-mono)!important;letter-spacing:.3em;max-width:14rem;text-align:center}
+.who-sees{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:12px}
+.who-sees li{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:grid;gap:2px}
+.who-sees b{font-size:1.15rem}
+.who-sees span{color:var(--muted)}
+.agree{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;font-size:1.08rem}
+.agree input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--c4)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* Account */
+.history{display:grid;gap:12px;margin-bottom:28px}
+.hrow{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:grid;gap:12px}
+.hrow-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap}
+.hrow-head b{font-size:1.25rem}
+.hrow-head span{color:var(--muted)}
+.hrow .acts{display:flex;gap:10px;flex-wrap:wrap}
+.hrow .btn{min-height:46px;padding:10px 18px;font-size:1rem}
+.danger{border:1.5px solid var(--alert);border-radius:18px;padding:20px 22px;display:grid;gap:12px}
+.danger p{margin:0}
+.btn.red{background:var(--alert);color:var(--on-accent)}
+
+/* ===== Consistency pass: 2px outlines, bolder copy, one radius per role ===== */
+:root{--line:#C4C8CB;--muted:#46494C;--rb:18px;--rc:14px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--line:#41464A;--muted:#B6BBBE}}
+:root[data-theme="dark"]{--line:#41464A;--muted:#B6BBBE}
+
+body{font-weight:500}
+p,.help,.lead,.hint,.small-note{font-weight:500}
+b,strong,.lbl,.block-title,h2.q,.role h2,.doc-top h2,.hero-block h1,.appt .who b,.hrow-head b,.steps b,.get b,.who-sees b{font-weight:800}
+.chip,.btn.ghost,.link,.back-link,.tab{font-weight:700}
+.promise li{font-weight:800}
+
+/* Blocks: same outline, radius and padding everywhere */
+.card,.get,.steps li,.role,.promise li,.appt,.hrow,.who-sees li,.appt-card,.danger,.newappt,.fact,.sheet{border-width:2px;border-style:solid}
+.get,.steps li,.role,.promise li,.appt,.hrow,.who-sees li,.appt-card,.danger,.newappt,.fact,.milestone,.patient .card{border-radius:var(--rb)}
+.get,.steps li,.role,.promise li,.appt,.hrow,.who-sees li,.appt-card,.danger{padding:24px}
+.danger{border-color:var(--alert)}
+.newappt{border-color:var(--c)}
+
+/* Controls: same outline and radius */
+.top{border-bottom-width:2px}
+.lang,.theme-btn,.tabs,.btn.ghost,.chip,.checks label,.agree{border-width:2px;border-style:solid}
+.btn,.chip,.checks label,.agree,.tip,.linkbox,.roadmap li,.tabs{border-radius:var(--rc)}
+.tab{border-radius:10px}
+textarea,input[type="text"],input[type="time"],input[type="date"],input[type="number"]{border-width:2px;border-radius:var(--rc)}
+.linkbox{border-width:2px}
+.linkrow code{border-width:2px;border-radius:12px}
+.gaps li{border-width:2px}
+.roadmap li{border:2px solid transparent}
+.roadmap .r-next{outline:0;border-color:var(--c)}
+
+/* Even thicker outlines */
+:root{--bw:3px}
+.card,.get,.steps li,.role,.promise li,.appt,.hrow,.who-sees li,.appt-card,.danger,.newappt,.fact,.sheet,
+.lang,.theme-btn,.tabs,.btn.ghost,.chip,.checks label,.agree,.linkbox,.linkrow code,.gaps li,.roadmap li,.kicker,
+textarea,input[type="text"],input[type="time"],input[type="date"],input[type="number"]{border-width:var(--bw)}
+.top{border-bottom-width:var(--bw)}
+.chip::before{border-width:3px}
+.sheet-head{border-bottom-width:3px}
+.tl{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+@media (max-width:680px){.tl{grid-auto-flow:row;grid-template-columns:1fr}}
+
+/* One label style for every section */
+.kicker{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+.eyebrow{font-weight:800}
+
+/* Header switch between the two sides */
+.brand{background:none;border:0;padding:0;cursor:pointer;color:var(--ink)}
+.top-row{flex-wrap:wrap}
+.sides{display:flex;gap:6px;margin-right:auto;margin-left:18px}
+.side{min-height:42px;padding:8px 16px;border-radius:999px;border:var(--bw) solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;font-size:.98rem;cursor:pointer}
+.side:hover{border-color:var(--ink)}
+.side[aria-current="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+@media (max-width:640px){.sides{order:3;width:100%;margin:2px 0 0}.side{flex:1 1 0}}
+
+/* Data section: a checklist band, not a grid of boxes */
+.data-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px 48px;align-items:start;border-top:var(--bw) solid var(--ink);padding-top:28px}
+.data-band .block-title{margin-bottom:10px}
+.data-band .small-note{margin:0}
+.promise{grid-template-columns:1fr;gap:0}
+.promise li{background:none;border:0;border-bottom:2px solid var(--line);border-radius:0;padding:16px 0;display:flex;align-items:center;gap:16px;font-size:1.2rem}
+.promise li:last-child{border-bottom:0}
+.ck{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.ck svg{width:18px;height:18px}
+@media (max-width:680px){.data-band{grid-template-columns:1fr}}
+@media (max-width:480px){.visit-grid{grid-template-columns:1fr}.visit-grid .chip{min-height:64px}}
+
+.wordmark{display:flex;align-items:center;gap:12px;margin:0;font:800 clamp(1.6rem,5vw,2.2rem) var(--font-display);color:var(--ink)}
+.wordmark svg{width:1.2em;height:1.2em;flex:none}
+
+/* ===== Color pass: each check-up type keeps its own color on the home page ===== */
+:root{--t-general:#1D5A49;--t-general-s:#DCEBE4;--t-gyn:#8A3558;--t-gyn-s:#F4DEE7;--t-digest:#8A5E0E;--t-digest-s:#F3E7CE;--t-sleep:#38548A;--t-sleep-s:#DFE6F3}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--t-general:#72C5A8;--t-general-s:#1D3830;--t-gyn:#E58FB3;--t-gyn-s:#3C2230;--t-digest:#E3B55E;--t-digest-s:#382D17;--t-sleep:#93B1E3;--t-sleep-s:#1F2A3F}}
+:root[data-theme="dark"]{--t-general:#72C5A8;--t-general-s:#1D3830;--t-gyn:#E58FB3;--t-gyn-s:#3C2230;--t-digest:#E3B55E;--t-digest-s:#382D17;--t-sleep:#93B1E3;--t-sleep-s:#1F2A3F}
+
+/* Hero: neutral block */
+#s-home .hero-block{background:var(--surface);border:var(--bw) solid var(--line);border-radius:var(--rb);padding:clamp(28px,5vw,52px) clamp(20px,5vw,52px);margin-top:4px}
+#s-home .wordmark{color:var(--ink)}
+
+/* Check-up tiles: tinted in their own color, filled when picked */
+[data-topic-pick="general"]{--tc:var(--t-general);--tcs:var(--t-general-s)}
+[data-topic-pick="gyn"]{--tc:var(--t-gyn);--tcs:var(--t-gyn-s)}
+[data-topic-pick="digest"]{--tc:var(--t-digest);--tcs:var(--t-digest-s)}
+[data-topic-pick="sleep"]{--tc:var(--t-sleep);--tcs:var(--t-sleep-s)}
+.chip[data-topic-pick]{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.chip[data-topic-pick]:hover{border-color:var(--tc)}
+.chip[data-topic-pick][aria-pressed="true"]{background:var(--tc);border-color:var(--tc);color:var(--on-accent)}
+.visit-grid .chip[data-topic-pick]::before{background:var(--tc)}
+.visit-grid .chip[data-topic-pick][aria-pressed="true"]::before{background:var(--on-accent)}
+.chips.topic-pick:not(.visit-grid) .chip[data-topic-pick]::before{border-color:var(--tc);background:transparent}
+.chips.topic-pick:not(.visit-grid) .chip[data-topic-pick][aria-pressed="true"]::before{border-color:var(--on-accent);background:var(--on-accent);box-shadow:inset 0 0 0 4px var(--tc)}
+
+.topic-start{background:var(--t-gyn)}
+:root[data-pick="general"] .topic-start{background:var(--t-general)}
+:root[data-pick="digest"] .topic-start{background:var(--t-digest)}
+:root[data-pick="sleep"] .topic-start{background:var(--t-sleep)}
+#s-home .lead{margin-bottom:0}
+
+/* How it works: one color per step */
+
+
+/* Data checklist and header switch in brand color */
+
+.side[aria-current="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-accent)}
+
+/* Clean type colors, used on buttons */
+:root{--t-general:#0F7B5F;--t-gyn:#B8336A;--t-digest:#B45309;--t-sleep:#2F5BC0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--t-general:#4FD1A5;--t-gyn:#F27BA8;--t-digest:#F5A64A;--t-sleep:#8AA9F5}}
+:root[data-theme="dark"]{--t-general:#4FD1A5;--t-gyn:#F27BA8;--t-digest:#F5A64A;--t-sleep:#8AA9F5}
+:root[data-visit="general"][data-visit]{--c1:var(--t-general)}
+:root[data-visit="gyn"][data-visit]{--c1:var(--t-gyn)}
+:root[data-visit="digest"][data-visit]{--c1:var(--t-digest)}
+:root[data-visit="sleep"][data-visit]{--c1:var(--t-sleep)}
+:root[data-visit] .btn:not(.ghost):not(.red):not(.topic-start),.side[aria-current="true"]{background:var(--brand);border-color:var(--brand)}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -275,10 +527,14 @@ th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
 <header class="top">
   <div class="top-in">
     <div class="top-row">
-      <div class="brand">
+      <button class="brand" type="button" data-goto="s-home" aria-label="Home">
         <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M20.5 11.5l-2.6 6.4-6.4 2.6 2.6-6.4z" fill="currentColor" stroke-linejoin="round"/></svg>
         <span class="brand-name">Body Compass</span>
-      </div>
+      </button>
+      <nav class="sides" aria-label="Demo">
+        <button class="side" type="button" data-goto="s-doc" data-side="doctor">I'm a doctor</button>
+        <button class="side" type="button" data-goto="s-invite" data-side="patient">I'm a patient</button>
+      </nav>
       <div class="top-right">
         <span class="mins" id="mins"></span>
         <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch to dark theme">
@@ -292,48 +548,147 @@ th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
       </div>
     </div>
     <div class="progress" id="progress" hidden>
-      <div class="seg" data-chapter="1"><span>Why you're going</span><div class="bar"></div></div>
-      <div class="seg" data-chapter="2"><span>Health history</span><div class="bar"></div></div>
-      <div class="seg" data-chapter="3"><span>Daily life</span><div class="bar"></div></div>
-      <div class="seg" data-chapter="4"><span>Gynecology</span><div class="bar"></div></div>
+      <div class="seg" data-chapter="1"><span><b>1</b> Why you're going</span><div class="bar"></div></div>
+      <div class="seg" data-chapter="2"><span><b>2</b> Health history</span><div class="bar"></div></div>
+      <div class="seg" data-chapter="3"><span><b>3</b> Daily life</span><div class="bar"></div></div>
+      <div class="seg" data-chapter="4"><span><b>4</b> <i id="seg4" style="font-style:normal">Gynecology</i></span><div class="bar"></div></div>
     </div>
   </div>
 </header>
 
 <main>
 
-<!-- WELCOME -->
-<section class="screen" id="s-welcome" data-chapter="0">
-  <div class="wrap hero">
-    <span class="eyebrow">Before your appointment</span>
-    <h1>Walk into your appointment prepared.</h1>
-    <p class="lead">Answer at home, at your own pace. You get a one-page summary your doctor can read in about two minutes, and a copy for yourself.</p>
-    <div class="facts">
-      <div class="fact"><b>About 12 min</b><span>Four short chapters</span></div>
-      <div class="fact"><b>One focus</b><span>Questions match your visit</span></div>
-      <div class="fact"><b>No diagnosis</b><span>Your words, organized</span></div>
+<!-- HOME -->
+<section class="screen" id="s-home" data-chapter="0">
+  <div class="wrap wide">
+    <div class="hero-block">
+      <p class="wordmark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M20.5 11.5l-2.6 6.4-6.4 2.6 2.6-6.4z" fill="currentColor" stroke-linejoin="round"/></svg>Body Compass</p>
+      <h1>Patients arrive prepared.</h1>
+      <p class="lead">The doctor sends a link with the booking. The patient answers at home, and the doctor reads a one-page brief before the visit.</p>
     </div>
-    <div class="field">
-      <span class="lbl" id="lbl-visit">What kind of visit are you preparing for?</span>
-      <div class="chips" id="visit" role="group" aria-labelledby="lbl-visit">
-        <button class="chip" type="button" data-visit="general" aria-pressed="false">General check-up</button>
-        <button class="chip" type="button" data-visit="gyn" aria-pressed="true">Gynecology</button>
-        <button class="chip" type="button" data-visit="digest" aria-pressed="false">Digestion</button>
-        <button class="chip" type="button" data-visit="sleep" aria-pressed="false">Sleep and energy</button>
+
+    <section class="block">
+      <h2 class="block-title" id="topic-title">Try the demo with a different check-up</h2>
+      <p class="small-note" style="margin:-8px 0 16px">Changes the patient's questions, the brief and the colors.</p>
+      <div class="chips visit-grid topic-pick" role="group" aria-labelledby="topic-title"><button class="chip" type="button" data-topic-pick="general" aria-pressed="false">General check-up</button><button class="chip" type="button" data-topic-pick="gyn" aria-pressed="true">Gynecology</button><button class="chip" type="button" data-topic-pick="digest" aria-pressed="false">Digestion</button><button class="chip" type="button" data-topic-pick="sleep" aria-pressed="false">Sleep and energy</button></div>
+      <div class="hero-cta"><button class="btn topic-start" type="button" data-goto="s-invite">Start <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 4l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    </section>
+
+    <section class="block" aria-labelledby="how-title">
+      <h2 class="block-title" id="how-title">How it works</h2>
+      <ol class="steps">
+        <li><span class="step-n">1</span><div><b>The doctor sends a link</b><p>With every booking, the patient gets a personal link by SMS or email.</p></div></li>
+        <li><span class="step-n">2</span><div><b>The patient answers at home</b><p>About 12 minutes, a few questions per screen. No password: a one-time code is enough.</p></div></li>
+        <li><span class="step-n">3</span><div><b>The doctor reads the brief</b><p>One page, ready before the appointment. AI organizes the answers and adds no diagnosis.</p></div></li>
+        <li><span class="step-n">4</span><div><b>The patient keeps their history</b><p>Self-checks belong to the patient. They choose which doctors see them.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="block data-band" aria-labelledby="data-title">
+      <div class="data-intro">
+        <h2 class="block-title" id="data-title">How patient data is handled</h2>
+        <p class="small-note">Planned for the full version. This demo stores nothing.</p>
       </div>
-      <p class="demo-note" id="demo-note" hidden>In this demo, the questions and the example brief are written for a gynecology visit.</p>
+      <ul class="promise">
+        <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 10.5l3.2 3.2L15 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Answers belong to the patient.</span></li>
+        <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 10.5l3.2 3.2L15 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>A doctor sees only what the patient shares.</span></li>
+        <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 10.5l3.2 3.2L15 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Stored in the EU and encrypted.</span></li>
+        <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 10.5l3.2 3.2L15 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>The patient can delete everything at any time.</span></li>
+      </ul>
+    </section>
+    <span class="demo">Demo · all names, dates and answers are fictional</span>
+  </div>
+</section>
+
+<!-- DOCTOR -->
+<section class="screen" id="s-doc" data-chapter="6" hidden>
+  <div class="wrap wide">
+    <button class="back-link" type="button" data-goto="s-home">Home</button>
+    <div class="doc-top">
+      <div>
+        <span class="eyebrow">Doctor view</span>
+        <h2>Upcoming appointments</h2>
+        <p>Dr. Maria Petrova</p>
+      </div>
+      <button class="btn" type="button" id="na-open">+ New appointment</button>
     </div>
-    <div class="gets">
-      <div class="get"><b>For your doctor</b><p>Reason for the visit, timeline, medicines, allergies, cycle details and your questions on one page.</p></div>
-      <div class="get"><b>For you</b><p>What to bring, what to note before the visit, and the questions you don't want to forget.</p></div>
+    <form class="newappt" id="newappt" hidden>
+      <h3>New appointment</h3>
+      <div class="grid2">
+        <div class="field"><label class="lbl" for="na-name">Patient name</label><input type="text" id="na-name" required></div>
+        <div class="field"><label class="lbl" for="na-contact">Phone or email</label><input type="text" id="na-contact" required></div>
+        <div class="field"><label class="lbl" for="na-date">Date</label><input type="date" id="na-date" value="2026-12-16" required></div>
+        <div class="field"><label class="lbl" for="na-time">Time</label><input type="time" id="na-time" value="09:30" required></div>
+      </div>
+      <div class="field">
+        <span class="lbl" id="lbl-na-visit">Visit type</span>
+        <div class="chips visit-grid" id="na-visit" role="group" aria-labelledby="lbl-na-visit">
+          <button class="chip" type="button" data-visit="general" aria-pressed="false">General check-up</button>
+          <button class="chip" type="button" data-visit="gyn" aria-pressed="true">Gynecology</button>
+          <button class="chip" type="button" data-visit="digest" aria-pressed="false">Digestion</button>
+          <button class="chip" type="button" data-visit="sleep" aria-pressed="false">Sleep and energy</button>
+        </div>
+      </div>
+      <div class="nav" style="margin-top:0">
+        <button class="link" type="button" id="na-cancel">Cancel</button>
+        <button class="btn" type="submit">Create and send link</button>
+      </div>
+    </form>
+    <div class="counts" id="counts"></div>
+    <div class="appts" id="appts"></div>
+    <span class="demo">Demo · fictional patients and appointments</span>
+  </div>
+</section>
+
+<!-- PATIENT: INVITE -->
+<section class="screen" id="s-invite" data-chapter="0" hidden>
+  <div class="wrap">
+    <span class="eyebrow">Invitation</span>
+    <h2 class="q">Dr. Maria Petrova asked you to prepare for your visit.</h2>
+    <div class="appt-card">
+      <small>Your appointment</small>
+      <b id="inv-when">Gynecology · Monday, 14 December · 10:30</b>
     </div>
-    <div class="nav">
-      <button class="btn" type="button" data-next>Start
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 4l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <button class="btn ghost" type="button" data-goto="s-brief">See an example brief</button>
+    <div class="field" style="margin-bottom:28px">
+      <span class="lbl" id="lbl-inv-topic">Demo: try another type of check-up</span>
+      <div class="chips topic-pick" role="group" aria-labelledby="lbl-inv-topic"><button class="chip" type="button" data-topic-pick="general" aria-pressed="false">General check-up</button><button class="chip" type="button" data-topic-pick="gyn" aria-pressed="true">Gynecology</button><button class="chip" type="button" data-topic-pick="digest" aria-pressed="false">Digestion</button><button class="chip" type="button" data-topic-pick="sleep" aria-pressed="false">Sleep and energy</button></div>
     </div>
-    <span class="demo">Demo · filled with example answers for a fictional patient, Elena, 34</span>
+    <ol class="steps" style="grid-template-columns:1fr">
+      <li><span class="step-n">1</span><div><b>Confirm it's you</b><p>We send a one-time code. No password needed.</p></div></li>
+      <li><span class="step-n">2</span><div><b>Answer four short chapters</b><p>About 12 minutes, a few questions per screen. You can go back and change any answer.</p></div></li>
+      <li><span class="step-n">3</span><div><b>Check your brief</b><p>AI puts your answers on one page. It adds no diagnosis, and you can edit everything.</p></div></li>
+    </ol>
+    <div class="nav"><button class="link" type="button" data-goto="s-home">Home</button><button class="btn" type="button" data-next>Let's start <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 4l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  </div>
+</section>
+
+<section class="screen" id="s-code" data-chapter="0" hidden>
+  <div class="wrap">
+    <span class="eyebrow">Confirm it's you</span>
+    <h2 class="q">Enter the code we sent you</h2>
+    <p class="help">We sent a 6-digit code to +359 88 ··· 4417.</p>
+    <div class="field">
+      <label class="lbl" for="otp">Code</label>
+      <input type="text" id="otp" class="code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="482913">
+      <p class="hint">Demo: the code is filled in for you.</p>
+    </div>
+    <button class="link" type="button" style="padding-left:0">Send a new code</button>
+    <div class="nav"><button class="link" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
+  </div>
+</section>
+
+<section class="screen" id="s-consent" data-chapter="0" hidden>
+  <div class="wrap">
+    <span class="eyebrow">Your answers, your choice</span>
+    <h2 class="q">Who sees your answers</h2>
+    <ul class="who-sees">
+      <li><b>You</b><span>Always. Your answers belong to you.</span></li>
+      <li><b>Dr. Maria Petrova</b><span>This self-check, for your appointment on 14 December.</span></li>
+      <li><b>Nobody else</b><span>Not shared with anyone else, and not sold.</span></li>
+      <li><b>You decide</b><span>You can stop sharing or delete everything at any time.</span></li>
+    </ul>
+    <label class="agree"><input type="checkbox" id="agree"> I agree that my answers are stored securely and shared with Dr. Maria Petrova for this appointment.</label>
+    <div class="nav"><button class="link" type="button" data-back>Back</button><button class="btn" type="button" id="agree-next" data-next disabled>Continue</button></div>
   </div>
 </section>
 
@@ -401,11 +756,17 @@ th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
       <h2 class="q">Is any of this happening right now?</h2>
       <p class="help">Some symptoms shouldn't wait for an appointment. Tick anything that applies today.</p>
       <div class="checks">
-        <label><input type="checkbox" class="flag" id="f1"> Bleeding that soaks a pad or tampon every hour for two hours or more</label>
-        <label><input type="checkbox" class="flag" id="f2"> Sudden, severe pain in your belly or pelvis</label>
-        <label><input type="checkbox" class="flag" id="f3"> Fever together with pelvic pain</label>
+        <label data-topic="general sleep"><input type="checkbox" class="flag" id="g1"> Chest pain or pressure</label>
+        <label data-topic="general sleep"><input type="checkbox" class="flag" id="g2"> Sudden weakness, numbness or trouble speaking</label>
+        <label data-topic="general sleep"><input type="checkbox" class="flag" id="g3"> A sudden, severe headache</label>
+        <label data-topic="digest"><input type="checkbox" class="flag" id="d1"> Blood in vomit or stool, or black stool</label>
+        <label data-topic="digest"><input type="checkbox" class="flag" id="d2"> Sudden, severe belly pain</label>
+        <label data-topic="digest"><input type="checkbox" class="flag" id="d3"> Vomiting that won't stop</label>
+        <label data-topic="gyn"><input type="checkbox" class="flag" id="f1"> Bleeding that soaks a pad or tampon every hour for two hours or more</label>
+        <label data-topic="gyn"><input type="checkbox" class="flag" id="f2"> Sudden, severe pain in your belly or pelvis</label>
+        <label data-topic="gyn"><input type="checkbox" class="flag" id="f3"> Fever together with pelvic pain</label>
         <label><input type="checkbox" class="flag" id="f4"> Fainting, or feeling like you might faint</label>
-        <label><input type="checkbox" class="flag" id="f5"> A possible pregnancy with pain or bleeding</label>
+        <label data-topic="gyn"><input type="checkbox" class="flag" id="f5"> A possible pregnancy with pain or bleeding</label>
         <label class="none"><input type="checkbox" id="flag-none" checked> None of these</label>
       </div>
       <div class="alert" id="flag-alert" hidden style="margin-top:16px">
@@ -423,6 +784,7 @@ th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
       <p class="done" style="margin-top:18px">Chapter 1 of 4 complete</p>
       <h2>The hardest part is done.</h2>
       <p>Your doctor will now see why you're coming and how it started, in your own words. Most appointments spend the first five minutes getting to this point.</p>
+      <ol class="roadmap" data-done="1"></ol>
       <div class="next-up">
         <div><small>Next up · about 4 minutes</small><b>Your health history</b></div>
         <button class="btn" type="button" data-next>Continue</button>
@@ -491,6 +853,7 @@ th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
       <p class="done" style="margin-top:18px">Chapter 2 of 4 complete</p>
       <h2>Your history is in.</h2>
       <p>Medicines, allergies and family history are written down once, clearly. No need to remember them on the spot.</p>
+      <ol class="roadmap" data-done="2"></ol>
       <div class="next-up">
         <div><small>Next up · about 3 minutes</small><b>Your daily life</b></div>
         <button class="btn" type="button" data-next>Continue</button>
@@ -566,8 +929,9 @@ th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
       <p class="done" style="margin-top:18px">Chapter 3 of 4 complete</p>
       <h2>Your daily life is captured.</h2>
       <p>This is the context doctors rarely have time to ask about. It helps them connect a symptom like tiredness to the rest of your day.</p>
+      <ol class="roadmap" data-done="3"></ol>
       <div class="next-up">
-        <div><small>Last chapter · about 3 minutes · chosen because you picked Gynecology</small><b>Gynecology focus</b></div>
+        <div><small id="m3-small">Last chapter · about 3 minutes · chosen for your gynecology appointment</small><b id="m3-b">Gynecology focus</b></div>
         <button class="btn" type="button" data-next>Continue</button>
       </div>
     </div>
@@ -575,7 +939,7 @@ th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
 </section>
 
 <!-- CHAPTER 4 -->
-<section class="screen" id="s-cycle" data-chapter="4" hidden>
+<section class="screen" id="s-cycle" data-chapter="4" data-topic="gyn" hidden>
   <div class="wrap">
     <div class="card">
       <span class="eyebrow">Chapter 4 · Gynecology</span>
@@ -616,7 +980,7 @@ th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
   </div>
 </section>
 
-<section class="screen" id="s-plans" data-chapter="4" hidden>
+<section class="screen" id="s-plans" data-chapter="4" data-topic="gyn" hidden>
   <div class="wrap">
     <div class="card">
       <span class="eyebrow">Chapter 4 · Gynecology</span>
@@ -637,10 +1001,71 @@ th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
   </div>
 </section>
 
+<section class="screen" id="s-t-general" data-chapter="4" data-topic="general" hidden>
+  <div class="wrap">
+    <div class="card">
+      <span class="eyebrow">Chapter 4 · General check-up</span>
+      <h2 class="q">Your general health</h2>
+      <p class="help">A few quick questions your doctor will ask anyway.</p>
+      <div class="fields">
+        <div class="field"><span class="lbl" id="lbl-g-last">Last full check-up</span>
+          <div class="chips" id="g-last" role="group" aria-labelledby="lbl-g-last"><button class="chip" type="button" aria-pressed="false">Within a year</button><button class="chip" type="button" aria-pressed="false">1–3 years ago</button><button class="chip" type="button" aria-pressed="true">Over 3 years ago</button><button class="chip" type="button" aria-pressed="false">Never</button></div></div>
+        <div class="field"><span class="lbl" id="lbl-g-smoke">Do you smoke?</span>
+          <div class="chips" id="g-smoke" role="group" aria-labelledby="lbl-g-smoke"><button class="chip" type="button" aria-pressed="true">No</button><button class="chip" type="button" aria-pressed="false">I used to</button><button class="chip" type="button" aria-pressed="false">Yes</button></div></div>
+        <div class="field"><span class="lbl" id="lbl-g-sport">How often do you exercise?</span>
+          <div class="chips" id="g-sport" role="group" aria-labelledby="lbl-g-sport"><button class="chip" type="button" aria-pressed="false">Rarely</button><button class="chip" type="button" aria-pressed="true">1–2 times a week</button><button class="chip" type="button" aria-pressed="false">3 or more times a week</button></div></div>
+        <div class="field"><label class="lbl" for="g-bp">Blood pressure, if you know it</label><input type="text" id="g-bp" value="135/85, at a pharmacy in October"></div>
+      </div>
+    </div>
+    <div class="nav"><button class="link" type="button" data-back>Back</button><button class="btn" type="button" data-next>Next</button></div>
+  </div>
+</section>
+
+<section class="screen" id="s-t-digest" data-chapter="4" data-topic="digest" hidden>
+  <div class="wrap">
+    <div class="card">
+      <span class="eyebrow">Chapter 4 · Digestion</span>
+      <h2 class="q">Your digestion</h2>
+      <p class="help">Rough answers are fine. Patterns matter more than exact numbers.</p>
+      <div class="fields">
+        <div class="field"><span class="lbl" id="lbl-d-bm">How often do you have a bowel movement?</span>
+          <div class="chips" id="d-bm" role="group" aria-labelledby="lbl-d-bm"><button class="chip" type="button" aria-pressed="false">Several times a day</button><button class="chip" type="button" aria-pressed="false">Once a day</button><button class="chip" type="button" aria-pressed="false">Every 2–3 days</button><button class="chip" type="button" aria-pressed="true">It changes a lot</button></div></div>
+        <div class="field"><span class="lbl" id="lbl-d-bloat">Bloating</span>
+          <div class="chips" id="d-bloat" role="group" aria-labelledby="lbl-d-bloat"><button class="chip" type="button" aria-pressed="false">Rarely</button><button class="chip" type="button" aria-pressed="false">Weekly</button><button class="chip" type="button" aria-pressed="true">Almost daily</button></div></div>
+        <div class="field"><span class="lbl" id="lbl-d-pain">Pain after meals</span>
+          <div class="chips" id="d-pain" role="group" aria-labelledby="lbl-d-pain"><button class="chip" type="button" aria-pressed="false">No</button><button class="chip" type="button" aria-pressed="false">Sometimes</button><button class="chip" type="button" aria-pressed="true">Often</button></div></div>
+        <div class="field"><label class="lbl" for="d-food">Foods that seem to make it worse</label><input type="text" id="d-food" value="Bread, milk, beans"></div>
+      </div>
+    </div>
+    <div class="nav"><button class="link" type="button" data-back>Back</button><button class="btn" type="button" data-next>Next</button></div>
+  </div>
+</section>
+
+<section class="screen" id="s-t-sleep" data-chapter="4" data-topic="sleep" hidden>
+  <div class="wrap">
+    <div class="card">
+      <span class="eyebrow">Chapter 4 · Sleep and energy</span>
+      <h2 class="q">Your sleep</h2>
+      <p class="help">If someone sleeps next to you, ask them too.</p>
+      <div class="fields">
+        <div class="field"><span class="lbl" id="lbl-s-snore">Do you snore?</span>
+          <div class="chips" id="s-snore" role="group" aria-labelledby="lbl-s-snore"><button class="chip" type="button" aria-pressed="false">No</button><button class="chip" type="button" aria-pressed="false">Sometimes</button><button class="chip" type="button" aria-pressed="true">Yes, loudly</button></div></div>
+        <div class="field"><span class="lbl" id="lbl-s-apnea">Has anyone noticed you stop breathing in your sleep?</span>
+          <div class="chips" id="s-apnea" role="group" aria-labelledby="lbl-s-apnea"><button class="chip" type="button" aria-pressed="true">No</button><button class="chip" type="button" aria-pressed="false">Yes</button><button class="chip" type="button" aria-pressed="false">I don't know</button></div></div>
+        <div class="field"><span class="lbl" id="lbl-s-wake">How often do you wake up at night?</span>
+          <div class="chips" id="s-wake" role="group" aria-labelledby="lbl-s-wake"><button class="chip" type="button" aria-pressed="false">Rarely</button><button class="chip" type="button" aria-pressed="true">1–2 times</button><button class="chip" type="button" aria-pressed="false">3 or more times</button></div></div>
+        <div class="field"><span class="lbl" id="lbl-s-mood">Your mood lately</span>
+          <div class="chips" id="s-mood" role="group" aria-labelledby="lbl-s-mood"><button class="chip" type="button" aria-pressed="false">Good</button><button class="chip" type="button" aria-pressed="true">Up and down</button><button class="chip" type="button" aria-pressed="false">Low most days</button></div></div>
+      </div>
+    </div>
+    <div class="nav"><button class="link" type="button" data-back>Back</button><button class="btn" type="button" data-next>Next</button></div>
+  </div>
+</section>
+
 <section class="screen" id="s-questions" data-chapter="4" hidden>
   <div class="wrap">
     <div class="card">
-      <span class="eyebrow">Chapter 4 · Gynecology</span>
+      <span class="eyebrow" id="q-eyebrow">Chapter 4 · Gynecology</span>
       <h2 class="q">What do you want to ask?</h2>
       <p class="help">Appointments go fast. Questions written down get answered.</p>
       <div class="rows" id="qs">
@@ -662,6 +1087,7 @@ th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
       <h2>Putting your brief together.</h2>
       <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
       <p>AI arranges what you wrote into one page. It doesn't add diagnoses or treatments, and you can check and edit everything before your visit.</p>
+      <ol class="roadmap" data-done="4"></ol>
       <div class="next-up"><div><small>Usually takes under a minute</small><b>Your brief</b></div><button class="btn" type="button" data-goto="s-brief">Open my brief</button></div>
     </div>
   </div>
@@ -671,24 +1097,25 @@ th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
 <section class="screen" id="s-brief" data-chapter="5" hidden>
   <div class="wrap wide">
     <div class="toolbar">
-      <div class="tabs" role="tablist" aria-label="Brief version">
+      <button class="back-link" type="button" data-goto="s-doc" data-mode="doctor">All appointments</button>
+      <div class="tabs" role="tablist" aria-label="Brief version" data-mode="patient">
         <button class="tab" type="button" role="tab" id="tab-doctor" aria-selected="true" data-view="doctor">For the doctor</button>
         <button class="tab" type="button" role="tab" id="tab-patient" aria-selected="false" data-view="patient">My copy</button>
       </div>
-      <div class="tool-links">
+      <div class="tool-links" data-mode="patient">
         <button class="link" type="button" data-goto="s-concern">Edit answers</button>
-        <button class="link" type="button" data-goto="s-welcome">Start over</button>
+        <button class="btn" type="button" data-goto="s-account">Save to my account</button>
       </div>
     </div>
 
     <article class="sheet" id="brief-doctor" role="tabpanel" aria-labelledby="tab-doctor">
       <div class="sheet-head">
         <div>
-          <span class="kind">Pre-visit brief · Gynecology</span>
+          <span class="kind" data-topic="gyn">Pre-visit brief · Gynecology</span><span class="kind" data-topic="general">Pre-visit brief · General check-up</span><span class="kind" data-topic="digest">Pre-visit brief · Digestion</span><span class="kind" data-topic="sleep">Pre-visit brief · Sleep and energy</span>
           <h2>Elena M., 34</h2>
         </div>
         <div class="meta">
-          <b>Prepared 27 Nov 2026</b>
+          <b>Prepared 11 Dec 2026</b>
           <span>By the patient, at home</span>
           <span>Read time ≈ 2 min</span>
         </div>
@@ -698,16 +1125,19 @@ th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
         <section>
           <h3>At a glance</h3>
           <ul class="glance">
-            <li><span class="tag main">Main</span><span>Heavy, painful periods, worse over about 8 months. Very heavy flow (pad every 1–2 h), pain 7/10 on worst day.</span></li>
+            <li data-topic="general"><span class="tag main">Main</span><span>Wants a full check-up after about 3 years. Tired in the afternoons; blood pressure 135/85 at a pharmacy.</span></li>
+<li data-topic="digest"><span class="tag main">Main</span><span>Bloating almost daily and pain after meals for about 6 months. Bowel habits swing between diarrhoea and constipation.</span></li>
+<li data-topic="sleep"><span class="tag main">Main</span><span>Wakes up tired despite about 7 h of sleep. Very sleepy after lunch; partner reports loud snoring.</span></li>
+            <li data-topic="gyn"><span class="tag main">Main</span><span>Heavy, painful periods, worse over about 8 months. Very heavy flow (pad every 1–2 h), pain 7/10 on worst day.</span></li>
             <li><span class="tag ongoing">Ongoing</span><span>Tiredness since about June. Started iron 25 mg herself in September, some improvement.</span></li>
-            <li><span class="tag plan">Plan</span><span>Wants to conceive within 12 months. No previous pregnancies, no contraception.</span></li>
+            <li data-topic="gyn"><span class="tag plan">Plan</span><span>Wants to conceive within 12 months. No previous pregnancies, no contraception.</span></li>
             <li><span class="tag note">Note</span><span>Low iron on a 2023 blood test. Mother has endometriosis.</span></li>
           </ul>
         </section>
 
         <section>
           <h3>In her own words</h3>
-          <blockquote>“My periods have become much heavier and more painful over the last 8 months. I'm tired all the time, even after a full night's sleep. We'd like to try for a baby next year and I want to know if something needs checking first.”
+          <blockquote><span data-topic="gyn">“My periods have become much heavier and more painful over the last 8 months. I'm tired all the time, even after a full night's sleep. We'd like to try for a baby next year and I want to know if something needs checking first.”</span><span data-topic="general">“I haven't had a check-up in about three years. Lately I'm tired in the afternoons, and my blood pressure was a bit high at the pharmacy. I'd like a full picture and to know which tests to do.”</span><span data-topic="digest">“For about six months I've been bloated almost every day, and my stomach hurts after meals. It's worse when I'm stressed. Sometimes I have diarrhoea, sometimes the opposite.”</span><span data-topic="sleep">“I sleep about 7 hours but wake up tired. I get very sleepy after lunch and need several coffees to get through the day. My partner says I snore loudly.”</span>
             <footer>Written by the patient, unedited</footer>
           </blockquote>
         </section>
@@ -716,15 +1146,21 @@ th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
           <h3>Timeline</h3>
           <ol class="tl">
             <li><time>Feb 2026</time><p>New job, more stress, later nights</p></li>
-            <li class="key"><time>Mar 2026</time><p>Periods noticeably heavier</p></li>
+            <li class="key" data-topic="gyn"><time>Mar 2026</time><p>Periods noticeably heavier</p></li>
             <li><time>Jun 2026</time><p>Constant tiredness noticed</p></li>
+            <li class="key" data-topic="digest"><time>Jun 2026</time><p>Bloating starts most days</p></li>
+            <li class="key" data-topic="sleep"><time>Aug 2026</time><p>Partner notices loud snoring</p></li>
             <li><time>Sep 2026</time><p>Started iron 25 mg daily</p></li>
-            <li class="key"><time>9 Nov 2026</time><p>Last period: 6 days, pain 7/10</p></li>
+            <li class="key" data-topic="general"><time>Oct 2026</time><p>Blood pressure 135/85 at a pharmacy</p></li>
+            <li class="key" data-topic="gyn"><time>9 Nov 2026</time><p>Last period: 6 days, pain 7/10</p></li>
           </ol>
         </section>
 
         <div class="cols">
-          <section>
+          <section data-topic="general"><h3>General health</h3><dl class="facts-dl"><dt>Last check-up</dt><dd>Over 3 years ago</dd><dt>Blood pressure</dt><dd class="hi">135/85 (pharmacy, Oct 2026)</dd><dt>Smoking</dt><dd>No</dd><dt>Exercise</dt><dd>1–2 times a week</dd></dl></section>
+          <section data-topic="digest"><h3>Digestion</h3><dl class="facts-dl"><dt>Bowel movements</dt><dd>It changes a lot</dd><dt>Bloating</dt><dd class="hi">Almost daily</dd><dt>Pain after meals</dt><dd class="hi">Often</dd><dt>Worse with</dt><dd>Bread, milk, beans</dd></dl></section>
+          <section data-topic="sleep"><h3>Sleep and breathing</h3><dl class="facts-dl"><dt>Snoring</dt><dd class="hi">Yes, loudly</dd><dt>Breathing pauses</dt><dd>No</dd><dt>Night waking</dt><dd>1–2 times</dd><dt>Mood</dt><dd>Up and down</dd></dl></section>
+          <section data-topic="gyn">
             <h3>Cycle</h3>
             <dl class="facts-dl">
               <dt>Last period</dt><dd>9 Nov 2026</dd>
@@ -771,18 +1207,14 @@ th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
 
         <section>
           <h3>Her questions</h3>
-          <ol class="plain">
-            <li>Could the heavy bleeding explain why I'm so tired?</li>
-            <li>Is there anything I should check before trying to get pregnant?</li>
-            <li>Should I keep taking iron, and for how long?</li>
-          </ol>
+          <ol class="plain" data-topic="gyn"><li>Could the heavy bleeding explain why I'm so tired?</li><li>Is there anything I should check before trying to get pregnant?</li><li>Should I keep taking iron, and for how long?</li></ol><ol class="plain" data-topic="general"><li>Which blood tests should I do?</li><li>Is my blood pressure something to worry about?</li><li>How often should I come for a check-up?</li></ol><ol class="plain" data-topic="digest"><li>Could this be a food intolerance?</li><li>Which tests make sense for my stomach?</li><li>Can stress cause these symptoms?</li></ol><ol class="plain" data-topic="sleep"><li>Could snoring be why I'm so tired?</li><li>Should I do a sleep study?</li><li>Are three coffees a day too many?</li></ol>
         </section>
 
         <section>
           <h3>Not reported</h3>
           <ul class="gaps">
             <li>No recent blood test results</li>
-            <li>Date of last smear test unknown</li>
+            <li data-topic="gyn">Date of last smear test unknown</li>
             <li>Weekend routine not filled in</li>
           </ul>
         </section>
@@ -798,42 +1230,66 @@ th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
       <div class="card">
         <span class="eyebrow">Your copy</span>
         <h2 style="margin-top:14px">Your brief is ready.</h2>
-        <p class="help" style="margin:10px 0 0">Show the doctor's version on your phone at the start of the appointment. In the full version you'll also be able to send or download it.</p>
+        <p class="help" style="margin:10px 0 0">Dr. Maria Petrova can already see this brief. You can also show it on your phone at the appointment.</p>
       </div>
       <div class="card">
         <h3>What your doctor will see first</h3>
         <ul class="plain">
-          <li>Your periods got heavier and more painful over about 8 months.</li>
+          <li data-topic="gyn">Your periods got heavier and more painful over about 8 months.</li><li data-topic="general">You would like a full check-up after about three years.</li><li data-topic="general">Your blood pressure was 135/85 at a pharmacy.</li><li data-topic="digest">You have been bloated almost every day for about six months.</li><li data-topic="digest">Your stomach hurts after meals, and it is worse with stress.</li><li data-topic="sleep">You wake up tired even after about 7 hours of sleep.</li><li data-topic="sleep">Your partner says you snore loudly.</li>
           <li>You've been tired since around June and started iron yourself.</li>
-          <li>You'd like to get pregnant within a year.</li>
+          <li data-topic="gyn">You'd like to get pregnant within a year.</li>
         </ul>
       </div>
       <div class="card">
         <h3>Before your appointment</h3>
         <div class="todo">
-          <label><input type="checkbox" id="td1"> Note the first day of your next period</label>
+          <label data-topic="gyn"><input type="checkbox" id="td1"> Note the first day of your next period</label>
+          <label data-topic="general"><input type="checkbox" id="td5"> Measure your blood pressure on two mornings before the visit</label>
+          <label data-topic="digest"><input type="checkbox" id="td6"> Keep a short food and symptom diary for a week</label>
+          <label data-topic="sleep"><input type="checkbox" id="td7"> Ask your partner how often they hear you snore or stop breathing</label>
           <label><input type="checkbox" id="td2"> Bring the iron and vitamin D packs, or photos of them</label>
           <label><input type="checkbox" id="td3"> Find your 2023 blood test result if you can</label>
-          <label><input type="checkbox" id="td4"> Check when your last smear test was</label>
+          <label data-topic="gyn"><input type="checkbox" id="td4"> Check when your last smear test was</label>
         </div>
       </div>
       <div class="card">
         <h3>Your questions</h3>
-        <ol class="plain">
-          <li>Could the heavy bleeding explain why I'm so tired?</li>
-          <li>Is there anything I should check before trying to get pregnant?</li>
-          <li>Should I keep taking iron, and for how long?</li>
-        </ol>
+        <ol class="plain" data-topic="gyn"><li>Could the heavy bleeding explain why I'm so tired?</li><li>Is there anything I should check before trying to get pregnant?</li><li>Should I keep taking iron, and for how long?</li></ol><ol class="plain" data-topic="general"><li>Which blood tests should I do?</li><li>Is my blood pressure something to worry about?</li><li>How often should I come for a check-up?</li></ol><ol class="plain" data-topic="digest"><li>Could this be a food intolerance?</li><li>Which tests make sense for my stomach?</li><li>Can stress cause these symptoms?</li></ol><ol class="plain" data-topic="sleep"><li>Could snoring be why I'm so tired?</li><li>Should I do a sleep study?</li><li>Are three coffees a day too many?</li></ol>
       </div>
       <div class="card warnbox">
         <h3>Don't wait for the appointment if…</h3>
         <ul class="plain">
-          <li>you soak a pad or tampon every hour for two hours or more</li>
-          <li>you have sudden, severe pain or you faint</li>
+          <li data-topic="gyn">you soak a pad or tampon every hour for two hours or more</li>
+          <li data-topic="gyn">you have sudden, severe pain or you faint</li>
+          <li data-topic="general sleep">you have chest pain, sudden weakness or trouble speaking</li>
+          <li data-topic="general sleep">you faint</li>
+          <li data-topic="digest">you see blood in vomit or stool</li>
+          <li data-topic="digest">you have sudden, severe belly pain or you faint</li>
         </ul>
         <p style="margin:12px 0 0">Contact a doctor the same day, or call 112.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- PATIENT ACCOUNT -->
+<section class="screen" id="s-account" data-chapter="7" hidden>
+  <div class="wrap">
+    <span class="eyebrow">Your account</span>
+    <h2 class="q">Your self-checks</h2>
+    <p class="help">They belong to you. Doctors see only the ones you share with them.</p>
+    <div class="history" id="history"></div>
+    <div class="danger" id="danger">
+      <p><b>Delete your account</b></p>
+      <p class="hint" id="del-text">Removes your account and every self-check. Doctors lose access too.</p>
+      <div class="acts" style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn ghost" type="button" id="del-start">Delete my account and all answers</button>
+        <button class="btn red" type="button" id="del-yes" hidden>Delete everything</button>
+        <button class="btn ghost" type="button" id="del-no" hidden>Keep my data</button>
+        <button class="btn ghost" type="button" id="del-restore" hidden>Restore demo data</button>
+      </div>
+    </div>
+    <div class="nav"><button class="link" type="button" data-goto="s-brief">Back to my brief</button><button class="btn" type="button" data-goto="s-home">Done</button></div>
   </div>
 </section>
 
@@ -846,8 +1302,10 @@ th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
   var progress = document.getElementById('progress');
   var minsEl = document.getElementById('mins');
   var perChapter = {1:3, 2:4, 3:3, 4:3};
-  var counts = {1:0, 2:0, 3:0, 4:0};
-  screens.forEach(function(s){ var c = +s.dataset.chapter; if (counts[c] !== undefined) counts[c]++; });
+  var topic = 'gyn';
+  function active(s){ return !s.dataset.topic || s.dataset.topic.split(' ').indexOf(topic) > -1; }
+  function step(from, dir){ var i = from + dir; while (i >= 0 && i < screens.length && !active(screens[i])) i += dir; return i; }
+  function countIn(c){ var n = 0; screens.forEach(function(s){ if (+s.dataset.chapter === c && active(s)) n++; }); return n; }
   var current = 0, timer = null;
 
   function byId(id){ for (var k = 0; k < screens.length; k++) if (screens[k].id === id) return k; return 0; }
@@ -866,13 +1324,18 @@ th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
       else if (ch < c) frac = 0;
       else {
         var idx = 0;
-        for (var k = 0; k <= current; k++) if (+screens[k].dataset.chapter === c) idx++;
-        frac = idx / counts[c];
+        for (var k = 0; k <= current; k++) if (+screens[k].dataset.chapter === c && active(screens[k])) idx++;
+        frac = idx / countIn(c);
       }
       seg.style.setProperty('--fill', frac);
       seg.classList.toggle('is-current', c === ch);
       remaining += perChapter[c] * (1 - frac);
     });
+    if (s.id === 's-doc') setMode('doctor');
+    else if (s.id === 's-invite') setMode('patient');
+    setVisit(s.id === 's-home' || s.id === 's-doc' ? 'general' : topic);
+    var side = s.id === 's-home' ? '' : ((s.id === 's-doc' || (s.id === 's-brief' && mode === 'doctor')) ? 'doctor' : 'patient');
+    Array.prototype.forEach.call(document.querySelectorAll('.side'), function(b){ b.setAttribute('aria-current', b.dataset.side === side ? 'true' : 'false'); });
     lastCh = ch; lastRemaining = remaining;
     renderMins();
     window.scrollTo(0, 0);
@@ -885,8 +1348,8 @@ th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
   document.addEventListener('click', function(e){
     var t = e.target.closest('[data-next],[data-back],[data-goto]');
     if (!t) return;
-    if (t.hasAttribute('data-next')) show(current + 1);
-    else if (t.hasAttribute('data-back')) show(current - 1);
+    if (t.hasAttribute('data-next')) show(step(current, 1));
+    else if (t.hasAttribute('data-back')) show(step(current, -1));
     else show(byId(t.getAttribute('data-goto')));
   });
 
@@ -902,17 +1365,199 @@ th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
     });
   });
 
-  // Visit type recolors the flow
-  var visitGroup = document.getElementById('visit');
-  var demoNote = document.getElementById('demo-note');
-  function setVisit(v){
-    document.documentElement.setAttribute('data-visit', v);
-    demoNote.hidden = v === 'gyn';
+  // Visit type sets the color theme
+  function setVisit(v){ document.documentElement.setAttribute('data-visit', v); }
+  setVisit('general');
+
+  // ===== Doctor view =====
+  var appts = [
+    { id: 'elena', name: 'Elena M., 34', visit: 'gyn', date: '2026-12-14', time: '10:30', status: 'ready' },
+    { id: 'iva', name: 'Iva K., 29', visit: 'gyn', date: '2026-12-14', time: '11:15', status: 'progress' },
+    { id: 'radost', name: 'Radost P., 41', visit: 'general', date: '2026-12-15', time: '09:00', status: 'sent' },
+    { id: 'nikol', name: 'Nikol D., 52', visit: 'gyn', date: '2026-12-15', time: '12:30', status: 'notsent' }
+  ];
+  var visitNames = { general: 'General check-up', gyn: 'Gynecology', digest: 'Digestion', sleep: 'Sleep and energy' };
+  var statusNames = { ready: 'Ready', progress: 'In progress', sent: 'Link sent', notsent: 'Not sent' };
+  var openLink = null, copiedId = null;
+  function locale(){ return lang === 'bg' ? 'bg-BG' : 'en-GB'; }
+  function fmtDay(iso, withYear){
+    var p = iso.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]);
+    var o = withYear ? { day: 'numeric', month: 'short', year: 'numeric' } : { weekday: 'short', day: 'numeric', month: 'short' };
+    return d.toLocaleDateString(locale(), o);
   }
-  visitGroup.addEventListener('click', function(e){
-    var b = e.target.closest('.chip'); if (b) setVisit(b.dataset.visit);
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function linkFor(a){ return 'compass.kiwee.one/i/' + (a.code || (a.code = Math.random().toString(36).slice(2, 6).toUpperCase() + '-' + Math.random().toString(36).slice(2, 4).toUpperCase())); }
+
+  function renderAppts(){
+    var list = document.getElementById('appts');
+    list.innerHTML = '';
+    var counts = { ready: 0, progress: 0, sent: 0, notsent: 0 };
+    appts.forEach(function(a){
+      counts[a.status]++;
+      var row = el('div', 'appt');
+      var when = el('div', 'when'); when.appendChild(el('b', null, a.time)); when.appendChild(el('span', null, fmtDay(a.date)));
+      var who = el('div', 'who'); who.appendChild(el('b', null, t(a.name))); who.appendChild(el('span', null, t(visitNames[a.visit])));
+      var act = el('div', 'act');
+      var pill = el('span', 'pill ' + a.status, t(statusNames[a.status]) + (a.status === 'progress' ? ' · ' + t('2 of 4 chapters') : ''));
+      act.appendChild(pill);
+      var btn = el('button', 'btn' + (a.status === 'ready' ? '' : ' ghost'));
+      btn.type = 'button';
+      btn.textContent = t({ ready: 'View brief', progress: 'Remind', sent: 'Resend link', notsent: 'Send link' }[a.status]);
+      btn.addEventListener('click', function(){
+        if (a.status === 'ready') { setMode('doctor'); show(byId('s-brief')); return; }
+        if (a.status === 'notsent') a.status = 'sent';
+        openLink = openLink === a.id ? null : a.id;
+        renderAppts();
+      });
+      act.appendChild(btn);
+      row.appendChild(when); row.appendChild(who); row.appendChild(act);
+      if (openLink === a.id) {
+        var box = el('div', 'linkbox');
+        var r = el('div', 'linkrow');
+        var code = el('code', null, linkFor(a));
+        var copy = el('button', 'btn ghost', t(copiedId === a.id ? 'Copied' : 'Copy link'));
+        copy.type = 'button';
+        copy.addEventListener('click', function(){
+          var txt = 'https://' + linkFor(a);
+          function done(){ copiedId = a.id; renderAppts(); }
+          try {
+            navigator.clipboard.writeText(txt).then(done, function(){ selectText(code); });
+          } catch (e) { selectText(code); }
+        });
+        r.appendChild(code); r.appendChild(copy);
+        box.appendChild(r);
+        box.appendChild(el('p', null, t(a.status === 'progress' ? 'Demo: in the full version this sends the patient a reminder by SMS.' : 'Demo: in the full version this link goes to the patient by SMS.')));
+        row.appendChild(box);
+      }
+      list.appendChild(row);
+    });
+    var c = document.getElementById('counts'); c.innerHTML = '';
+    ['ready', 'progress', 'sent', 'notsent'].forEach(function(k){
+      if (counts[k]) c.appendChild(el('span', 'pill ' + k, counts[k] + ' · ' + t(statusNames[k])));
+    });
+  }
+  function selectText(node){
+    try { var r = document.createRange(); r.selectNodeContents(node); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); } catch (e) {}
+  }
+
+  var naForm = document.getElementById('newappt');
+  document.getElementById('na-open').addEventListener('click', function(){ naForm.hidden = false; document.getElementById('na-name').focus(); });
+  document.getElementById('na-cancel').addEventListener('click', function(){ naForm.hidden = true; });
+  naForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var pressed = naForm.querySelector('#na-visit [aria-pressed="true"]');
+    var a = {
+      id: 'new' + Date.now(),
+      name: document.getElementById('na-name').value.trim(),
+      visit: pressed ? pressed.dataset.visit : 'general',
+      date: document.getElementById('na-date').value || '2026-12-16',
+      time: document.getElementById('na-time').value || '09:30',
+      status: 'sent'
+    };
+    appts.push(a);
+    appts.sort(function(x, y){ return (x.date + x.time).localeCompare(y.date + y.time); });
+    openLink = a.id;
+    naForm.reset(); naForm.hidden = true;
+    renderAppts();
   });
-  setVisit('gyn');
+
+  // ===== Patient consent gate =====
+  var agree = document.getElementById('agree'), agreeNext = document.getElementById('agree-next');
+  agree.addEventListener('change', function(){ agreeNext.disabled = !agree.checked; });
+
+  // ===== Patient account =====
+  var history = [
+    { id: 'h1', visit: 'gyn', date: '2026-12-11', shared: true },
+    { id: 'h2', visit: 'general', date: '2026-03-03', shared: false }
+  ];
+  var deleted = false;
+  function renderHistory(){
+    var box = document.getElementById('history'); box.innerHTML = '';
+    if (deleted) { box.appendChild(el('p', 'help', t('Everything is deleted. Doctors no longer have access.'))); return; }
+    history.forEach(function(h){
+      var row = el('div', 'hrow');
+      var head = el('div', 'hrow-head');
+      head.appendChild(el('b', null, t(visitNames[h.visit]) + ' · ' + fmtDay(h.date, true)));
+      head.appendChild(el('span', 'pill ' + (h.shared ? 'ready' : 'notsent'), t(h.shared ? 'Shared with Dr. Maria Petrova' : 'Not shared')));
+      row.appendChild(head);
+      var acts = el('div', 'acts');
+      var view = el('button', 'btn ghost', t('View')); view.type = 'button';
+      view.addEventListener('click', function(){ show(byId('s-brief')); });
+      var share = el('button', 'btn ghost', t(h.shared ? 'Stop sharing' : 'Share with Dr. Maria Petrova')); share.type = 'button';
+      share.addEventListener('click', function(){ h.shared = !h.shared; renderHistory(); });
+      acts.appendChild(view); acts.appendChild(share);
+      row.appendChild(acts);
+      box.appendChild(row);
+    });
+  }
+  var delStart = document.getElementById('del-start'), delYes = document.getElementById('del-yes'),
+      delNo = document.getElementById('del-no'), delRestore = document.getElementById('del-restore'),
+      delText = document.getElementById('del-text');
+  var delState = 'idle';
+  function renderDelete(){
+    delStart.hidden = delState !== 'idle';
+    delYes.hidden = delNo.hidden = delState !== 'confirm';
+    delRestore.hidden = delState !== 'deleted';
+    delText.textContent = t({ idle: 'Removes your account and every self-check. Doctors lose access too.',
+      confirm: "This can't be undone. Delete your account and every self-check?",
+      deleted: 'Demo: nothing was really stored, so you can bring the example data back.' }[delState]);
+  }
+  delStart.addEventListener('click', function(){ delState = 'confirm'; renderDelete(); });
+  delNo.addEventListener('click', function(){ delState = 'idle'; renderDelete(); });
+  delYes.addEventListener('click', function(){ delState = 'deleted'; deleted = true; renderDelete(); renderHistory(); });
+  delRestore.addEventListener('click', function(){ delState = 'idle'; deleted = false; renderDelete(); renderHistory(); });
+
+  // ===== Demo topic: questions, brief and colors follow the check-up type =====
+  var topicText = {
+    gyn: { focus: 'Gynecology focus', concern: "My periods have become much heavier and more painful over the last 8 months. I'm tired all the time, even after a full night's sleep. We'd like to try for a baby next year and I want to know if something needs checking first.", qs: ["Could the heavy bleeding explain why I'm so tired?", "Is there anything I should check before trying to get pregnant?", "Should I keep taking iron, and for how long?"] },
+    general: { focus: 'General check-up focus', concern: "I haven't had a check-up in about three years. Lately I'm tired in the afternoons, and my blood pressure was a bit high at the pharmacy. I'd like a full picture and to know which tests to do.", qs: ["Which blood tests should I do?", "Is my blood pressure something to worry about?", "How often should I come for a check-up?"] },
+    digest: { focus: 'Digestion focus', concern: "For about six months I've been bloated almost every day, and my stomach hurts after meals. It's worse when I'm stressed. Sometimes I have diarrhoea, sometimes the opposite.", qs: ["Could this be a food intolerance?", "Which tests make sense for my stomach?", "Can stress cause these symptoms?"] },
+    sleep: { focus: 'Sleep and energy focus', concern: "I sleep about 7 hours but wake up tired. I get very sleepy after lunch and need several coffees to get through the day. My partner says I snore loudly.", qs: ["Could snoring be why I'm so tired?", "Should I do a sleep study?", "Are three coffees a day too many?"] }
+  };
+  ['concern', 'q1', 'q2', 'q3'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', function(){ this.dataset.dirty = '1'; });
+  });
+  function applyTopicText(){
+    var cfg = topicText[topic], name = t(visitNames[topic]);
+    document.getElementById('seg4').textContent = name;
+    document.getElementById('inv-when').textContent = name + ' · ' + t('Monday, 14 December · 10:30');
+    document.getElementById('m3-small').textContent = t('Last chapter · about 3 minutes · picked for your type of visit');
+    document.getElementById('m3-b').textContent = t(cfg.focus);
+    document.getElementById('q-eyebrow').textContent = t('Chapter 4') + ' · ' + name;
+    var c = document.getElementById('concern'); if (!c.dataset.dirty) c.value = t(cfg.concern);
+    cfg.qs.forEach(function(q, i){ var el = document.getElementById('q' + (i + 1)); if (!el.dataset.dirty) el.value = t(q); });
+  }
+  function setTopic(v){
+    topic = v;
+    document.documentElement.setAttribute('data-pick', v);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-topic-pick]'), function(b){ b.setAttribute('aria-pressed', b.dataset.topicPick === v ? 'true' : 'false'); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-topic]:not(.screen)'), function(x){
+      var on = x.dataset.topic.split(' ').indexOf(v) > -1;
+      x.hidden = !on;
+      if (!on) { var cb = x.querySelector('.flag'); if (cb) cb.checked = false; }
+    });
+    document.getElementById('flag-alert').hidden = !document.querySelector('.flag:checked');
+    if (!document.querySelector('.flag:checked')) document.getElementById('flag-none').checked = true;
+    appts[0].visit = v; history[0].visit = v;
+    renderAppts(); renderHistory(); renderRoadmaps(); applyTopicText();
+    var cur = screens[current];
+    if (cur && cur.id !== 's-home' && cur.id !== 's-doc') setVisit(v);
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-topic-pick]'); if (b) setTopic(b.dataset.topicPick);
+  });
+
+  // ===== Which side is being shown =====
+  var mode = 'patient';
+  function setMode(m){
+    mode = m;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-mode]'), function(x){ x.hidden = x.dataset.mode !== m; });
+    if (m === 'doctor') {
+      document.getElementById('brief-doctor').hidden = false;
+      document.getElementById('brief-patient').hidden = true;
+      tabsSelect('doctor');
+    }
+  }
 
   // Safety check
   var flags = Array.prototype.slice.call(document.querySelectorAll('.flag'));
@@ -956,6 +1601,7 @@ th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
 
   // Brief tabs
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  function tabsSelect(v){ tabs.forEach(function(x){ x.setAttribute('aria-selected', x.dataset.view === v ? 'true' : 'false'); }); }
   tabs.forEach(function(t){
     t.addEventListener('click', function(){
       tabs.forEach(function(x){ x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
@@ -1254,7 +1900,235 @@ th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
     "Contact a doctor the same day, or call 112.": "Свържете се с лекар още същия ден или се обадете на 112.",
     "Example brief": "Примерно обобщение",
     "Almost done": "Почти готово",
+    "For doctors and their patients": "За лекари и техните пациенти",
+    "Patients arrive prepared.": "Пациентите идват подготвени.",
+    "The doctor sends a link with the booking. The patient answers at home, and the doctor reads a one-page brief before the visit.": "Лекарят изпраща линк при записването. Пациентът отговаря у дома, а лекарят чете обобщение на една страница преди прегледа.",
+    "I'm a doctor": "Аз съм лекар",
+    "See upcoming appointments, send links and read briefs.": "Вижте предстоящите прегледи, изпращайте линкове и четете обобщенията.",
+    "Open doctor view": "Към изгледа за лекари",
+    "I'm a patient": "Аз съм пациент",
+    "Open the link your doctor sent and prepare in about 12 minutes.": "Отворете линка от лекаря си и се подгответе за около 12 минути.",
+    "Open patient link": "Отвори линка за пациента",
+    "The doctor sends a link": "Лекарят изпраща линк",
+    "With every booking, the patient gets a personal link by SMS or email.": "При всяко записване пациентът получава личен линк по SMS или имейл.",
+    "The patient answers at home": "Пациентът отговаря у дома",
+    "About 12 minutes, a few questions per screen. No password: a one-time code is enough.": "Около 12 минути, по няколко въпроса на екран. Без парола: достатъчен е еднократен код.",
+    "The doctor reads the brief": "Лекарят чете обобщението",
+    "One page, ready before the appointment. AI organizes the answers and adds no diagnosis.": "Една страница, готова преди прегледа. AI подрежда отговорите и не добавя диагноза.",
+    "The patient keeps their history": "Пациентът пази своята история",
+    "Self-checks belong to the patient. They choose which doctors see them.": "Самооценките принадлежат на пациента. Той избира кои лекари да ги виждат.",
+    "How patient data is handled": "Как се пазят данните на пациента",
+    "Answers belong to the patient.": "Отговорите принадлежат на пациента.",
+    "A doctor sees only what the patient shares.": "Лекарят вижда само това, което пациентът сподели.",
+    "Stored in the EU and encrypted.": "Съхраняват се в ЕС и са криптирани.",
+    "The patient can delete everything at any time.": "Пациентът може да изтрие всичко по всяко време.",
+    "Planned for the full version. This demo stores nothing.": "Планирано за пълната версия. Това демо не съхранява нищо.",
+    "Demo · all names, dates and answers are fictional": "Демо · всички имена, дати и отговори са измислени",
+    "Home": "Начало",
+    "Doctor view": "Изглед за лекари",
+    "Upcoming appointments": "Предстоящи прегледи",
+    "Dr. Maria Petrova · Gynecology": "д-р Мария Петрова · Гинекология",
+    "+ New appointment": "+ Нов преглед",
+    "New appointment": "Нов преглед",
+    "Patient name": "Име на пациента",
+    "Phone or email": "Телефон или имейл",
+    "Date": "Дата",
+    "Time": "Час",
+    "Visit type": "Вид преглед",
+    "Cancel": "Отказ",
+    "Create and send link": "Създай и изпрати линк",
+    "Demo · fictional patients and appointments": "Демо · измислени пациенти и прегледи",
+    "Elena M., 34": "Елена М., 34 г.",
+    "Iva K., 29": "Ива К., 29 г.",
+    "Radost P., 41": "Радост П., 41 г.",
+    "Nikol D., 52": "Никол Д., 52 г.",
+    "Ready": "Готово",
+    "In progress": "Попълва се",
+    "Link sent": "Изпратен линк",
+    "Not sent": "Не е изпратен",
+    "2 of 4 chapters": "2 от 4 части",
+    "View brief": "Виж обобщението",
+    "Remind": "Напомни",
+    "Resend link": "Изпрати отново",
+    "Send link": "Изпрати линк",
+    "Copy link": "Копирай линка",
+    "Copied": "Копирано",
+    "Demo: in the full version this link goes to the patient by SMS.": "Демо: в пълната версия линкът се изпраща на пациента с SMS.",
+    "Demo: in the full version this sends the patient a reminder by SMS.": "Демо: в пълната версия това изпраща напомняне на пациента с SMS.",
+    "Invitation": "Покана",
+    "Dr. Maria Petrova asked you to prepare for your visit.": "Д-р Мария Петрова ви моли да се подготвите за прегледа.",
+    "Your appointment": "Вашият преглед",
+    "Gynecology · Monday, 14 December · 10:30": "Гинекология · понеделник, 14 декември · 10:30",
+    "Confirm it's you": "Потвърдете, че сте вие",
+    "We send a one-time code. No password needed.": "Изпращаме еднократен код. Не е нужна парола.",
+    "Let's start": "Да започваме",
+    "Enter the code we sent you": "Въведете кода, който ви изпратихме",
+    "We sent a 6-digit code to +359 88 ··· 4417.": "Изпратихме 6-цифрен код на +359 88 ··· 4417.",
+    "Code": "Код",
+    "Demo: the code is filled in for you.": "Демо: кодът е попълнен вместо вас.",
+    "Send a new code": "Изпрати нов код",
+    "Your answers, your choice": "Вашите отговори, вашият избор",
+    "Who sees your answers": "Кой вижда отговорите ви",
+    "You": "Вие",
+    "Always. Your answers belong to you.": "Винаги. Отговорите принадлежат на вас.",
+    "Dr. Maria Petrova": "Д-р Мария Петрова",
+    "This self-check, for your appointment on 14 December.": "Тази самооценка, за прегледа ви на 14 декември.",
+    "Nobody else": "Никой друг",
+    "Not shared with anyone else, and not sold.": "Не се споделят с никой друг и не се продават.",
+    "You decide": "Вие решавате",
+    "You can stop sharing or delete everything at any time.": "Можете да спрете споделянето или да изтриете всичко по всяко време.",
+    "I agree that my answers are stored securely and shared with Dr. Maria Petrova for this appointment.": "Съгласен/съгласна съм отговорите ми да се съхраняват сигурно и да бъдат споделени с д-р Мария Петрова за този преглед.",
+    "All appointments": "Всички прегледи",
+    "Save to my account": "Запази в профила ми",
+    "Prepared 11 Dec 2026": "Подготвено на 11.12.2026",
+    "Dr. Maria Petrova can already see this brief. You can also show it on your phone at the appointment.": "Д-р Мария Петрова вече вижда това обобщение. Можете да го покажете и от телефона си на прегледа.",
+    "Last chapter · about 3 minutes · chosen for your gynecology appointment": "Последна част · около 3 минути · избрана за вашия гинекологичен преглед",
+    "Your account": "Вашият профил",
+    "Your self-checks": "Вашите самооценки",
+    "They belong to you. Doctors see only the ones you share with them.": "Те принадлежат на вас. Лекарите виждат само тези, които споделите с тях.",
+    "Delete your account": "Изтриване на профила",
+    "Removes your account and every self-check. Doctors lose access too.": "Премахва профила ви и всички самооценки. Лекарите също губят достъп.",
+    "This can't be undone. Delete your account and every self-check?": "Това е необратимо. Да се изтрият ли профилът и всички самооценки?",
+    "Demo: nothing was really stored, so you can bring the example data back.": "Демо: нищо не е съхранено наистина, така че можете да върнете примерните данни.",
+    "Delete my account and all answers": "Изтрий профила и всички отговори",
+    "Delete everything": "Изтрий всичко",
+    "Keep my data": "Запази данните ми",
+    "Restore demo data": "Върни примерните данни",
+    "Back to my brief": "Обратно към обобщението",
+    "Everything is deleted. Doctors no longer have access.": "Всичко е изтрито. Лекарите вече нямат достъп.",
+    "View": "Виж",
+    "Stop sharing": "Спри споделянето",
+    "Share with Dr. Maria Petrova": "Сподели с д-р Мария Петрова",
+    "Shared with Dr. Maria Petrova": "Споделено с д-р Мария Петрова",
+    "Not shared": "Не е споделено",
+    "Within a year": "През последната година",
+    "1–3 years ago": "Преди 1–3 години",
+    "Over 3 years ago": "Преди повече от 3 години",
+    "Chapter 4 · General check-up": "Част 4 · Общ преглед",
+    "Your general health": "Вашето общо здраве",
+    "A few quick questions your doctor will ask anyway.": "Няколко бързи въпроса, които лекарят така или иначе ще зададе.",
+    "Last full check-up": "Последен профилактичен преглед",
+    "Never": "Никога",
+    "Do you smoke?": "Пушите ли?",
+    "I used to": "Пушех преди",
+    "How often do you exercise?": "Колко често спортувате?",
+    "Rarely": "Рядко",
+    "1–2 times a week": "1–2 пъти седмично",
+    "3 or more times a week": "3 или повече пъти седмично",
+    "Blood pressure, if you know it": "Кръвно налягане, ако го знаете",
+    "135/85, at a pharmacy in October": "135/85, в аптека през октомври",
+    "Chapter 4 · Digestion": "Част 4 · Храносмилане",
+    "Your digestion": "Вашето храносмилане",
+    "Rough answers are fine. Patterns matter more than exact numbers.": "Приблизителни отговори са достатъчни. Моделите са по-важни от точните числа.",
+    "How often do you have a bowel movement?": "Колко често ходите по голяма нужда?",
+    "Several times a day": "Няколко пъти на ден",
+    "Once a day": "Веднъж на ден",
+    "Every 2–3 days": "На 2–3 дни",
+    "It changes a lot": "Много се променя",
+    "Bloating": "Подуване",
+    "Weekly": "Всяка седмица",
+    "Almost daily": "Почти всеки ден",
+    "Pain after meals": "Болка след хранене",
+    "Sometimes": "Понякога",
+    "Often": "Често",
+    "Foods that seem to make it worse": "Храни, които сякаш влошават състоянието",
+    "Bread, milk, beans": "Хляб, мляко, боб",
+    "Chapter 4 · Sleep and energy": "Част 4 · Сън и енергия",
+    "Your sleep": "Вашият сън",
+    "If someone sleeps next to you, ask them too.": "Ако някой спи до вас, попитайте и него.",
+    "Do you snore?": "Хъркате ли?",
+    "Yes, loudly": "Да, силно",
+    "Has anyone noticed you stop breathing in your sleep?": "Забелязвал ли е някой, че спирате да дишате в съня си?",
+    "I don't know": "Не знам",
+    "How often do you wake up at night?": "Колко често се будите през нощта?",
+    "1–2 times": "1–2 пъти",
+    "3 or more times": "3 или повече пъти",
+    "Your mood lately": "Настроението ви напоследък",
+    "Good": "Добро",
+    "Up and down": "Променливо",
+    "Low most days": "Потиснато почти всеки ден",
+    "Chest pain or pressure": "Болка или стягане в гърдите",
+    "Sudden weakness, numbness or trouble speaking": "Внезапна слабост, изтръпване или затруднен говор",
+    "A sudden, severe headache": "Внезапно силно главоболие",
+    "Blood in vomit or stool, or black stool": "Кръв в повърнатото или изпражненията, или черни изпражнения",
+    "Sudden, severe belly pain": "Внезапна силна болка в корема",
+    "Vomiting that won't stop": "Повръщане, което не спира",
+    "Pre-visit brief · General check-up": "Обобщение преди преглед · Общ преглед",
+    "Pre-visit brief · Digestion": "Обобщение преди преглед · Храносмилане",
+    "Pre-visit brief · Sleep and energy": "Обобщение преди преглед · Сън и енергия",
+    "Wants a full check-up after about 3 years. Tired in the afternoons; blood pressure 135/85 at a pharmacy.": "Иска пълен преглед след около 3 години. Уморена следобед; кръвно налягане 135/85 в аптека.",
+    "Bloating almost daily and pain after meals for about 6 months. Bowel habits swing between diarrhoea and constipation.": "Подуване почти всеки ден и болка след хранене от около 6 месеца. Изхожданията се редуват между диария и запек.",
+    "Wakes up tired despite about 7 h of sleep. Very sleepy after lunch; partner reports loud snoring.": "Събужда се уморена въпреки около 7 ч сън. Силна сънливост след обяд; партньорът съобщава за силно хъркане.",
+    "I haven't had a check-up in about three years. Lately I'm tired in the afternoons, and my blood pressure was a bit high at the pharmacy. I'd like a full picture and to know which tests to do.": "Не съм ходила на профилактичен преглед от около три години. Напоследък съм уморена следобед, а кръвното ми налягане беше малко високо в аптеката. Искам пълна картина и да знам какви изследвания да направя.",
+    "For about six months I've been bloated almost every day, and my stomach hurts after meals. It's worse when I'm stressed. Sometimes I have diarrhoea, sometimes the opposite.": "От около шест месеца съм подута почти всеки ден и ме боли стомахът след хранене. По-зле е, когато съм под стрес. Понякога имам диария, понякога обратното.",
+    "I sleep about 7 hours but wake up tired. I get very sleepy after lunch and need several coffees to get through the day. My partner says I snore loudly.": "Спя около 7 часа, но се събуждам уморена. След обяд ми се доспива силно и имам нужда от няколко кафета, за да изкарам деня. Партньорът ми казва, че хъркам силно.",
+    "“I haven't had a check-up in about three years. Lately I'm tired in the afternoons, and my blood pressure was a bit high at the pharmacy. I'd like a full picture and to know which tests to do.”": "„Не съм ходила на профилактичен преглед от около три години. Напоследък съм уморена следобед, а кръвното ми налягане беше малко високо в аптеката. Искам пълна картина и да знам какви изследвания да направя.“",
+    "“For about six months I've been bloated almost every day, and my stomach hurts after meals. It's worse when I'm stressed. Sometimes I have diarrhoea, sometimes the opposite.”": "„От около шест месеца съм подута почти всеки ден и ме боли стомахът след хранене. По-зле е, когато съм под стрес. Понякога имам диария, понякога обратното.“",
+    "“I sleep about 7 hours but wake up tired. I get very sleepy after lunch and need several coffees to get through the day. My partner says I snore loudly.”": "„Спя около 7 часа, но се събуждам уморена. След обяд ми се доспива силно и имам нужда от няколко кафета, за да изкарам деня. Партньорът ми казва, че хъркам силно.“",
+    "Oct 2026": "окт. 2026",
+    "Blood pressure 135/85 at a pharmacy": "Кръвно налягане 135/85 в аптека",
+    "Bloating starts most days": "Подуването започва почти всеки ден",
+    "Aug 2026": "авг. 2026",
+    "Partner notices loud snoring": "Партньорът забелязва силно хъркане",
+    "General health": "Общо здраве",
+    "Last check-up": "Последен преглед",
+    "Blood pressure": "Кръвно налягане",
+    "135/85 (pharmacy, Oct 2026)": "135/85 (аптека, окт. 2026)",
+    "Smoking": "Тютюнопушене",
+    "Exercise": "Спорт",
+    "Bowel movements": "Изхождане",
+    "Worse with": "Влошава се от",
+    "Sleep and breathing": "Сън и дишане",
+    "Snoring": "Хъркане",
+    "Breathing pauses": "Паузи в дишането",
+    "Night waking": "Нощно будене",
+    "Mood": "Настроение",
+    "Which blood tests should I do?": "Какви кръвни изследвания да направя?",
+    "Is my blood pressure something to worry about?": "Трябва ли да се притеснявам за кръвното си налягане?",
+    "How often should I come for a check-up?": "Колко често да идвам на профилактичен преглед?",
+    "Could this be a food intolerance?": "Може ли да е непоносимост към храна?",
+    "Which tests make sense for my stomach?": "Какви изследвания имат смисъл за стомаха ми?",
+    "Can stress cause these symptoms?": "Може ли стресът да причинява тези симптоми?",
+    "Could snoring be why I'm so tired?": "Може ли хъркането да е причината да съм толкова уморена?",
+    "Should I do a sleep study?": "Трябва ли да направя изследване на съня?",
+    "Are three coffees a day too many?": "Три кафета на ден много ли са?",
+    "You would like a full check-up after about three years.": "Искате пълен преглед след около три години.",
+    "Your blood pressure was 135/85 at a pharmacy.": "Кръвното ви налягане беше 135/85 в аптека.",
+    "You have been bloated almost every day for about six months.": "От около шест месеца сте подута почти всеки ден.",
+    "Your stomach hurts after meals, and it is worse with stress.": "Боли ви стомахът след хранене и е по-зле при стрес.",
+    "You wake up tired even after about 7 hours of sleep.": "Събуждате се уморена дори след около 7 часа сън.",
+    "Your partner says you snore loudly.": "Партньорът ви казва, че хъркате силно.",
+    "Measure your blood pressure on two mornings before the visit": "Измерете кръвното си налягане две сутрини преди прегледа",
+    "Keep a short food and symptom diary for a week": "Водете кратък дневник на храненето и симптомите за една седмица",
+    "Ask your partner how often they hear you snore or stop breathing": "Попитайте партньора си колко често ви чува да хъркате или да спирате да дишате",
+    "you have chest pain, sudden weakness or trouble speaking": "имате болка в гърдите, внезапна слабост или затруднен говор",
+    "you faint": "припаднете",
+    "you see blood in vomit or stool": "видите кръв в повърнатото или изпражненията",
+    "you have sudden, severe belly pain or you faint": "имате внезапна силна болка в корема или припаднете",
+    "Monday, 14 December · 10:30": "понеделник, 14 декември · 10:30",
+    "Last chapter · about 3 minutes · picked for your type of visit": "Последна част · около 3 минути · според вида на прегледа",
+    "General check-up focus": "Фокус: общ преглед",
+    "Digestion focus": "Фокус: храносмилане",
+    "Sleep and energy focus": "Фокус: сън и енергия",
+    "Chapter 4": "Част 4",
+    "Try the demo with a different check-up": "Изпробвайте демото с друг вид преглед",
+    "Changes the patient's questions, the brief and the colors.": "Променя въпросите към пациента, обобщението и цветовете.",
+    "Demo: try another type of check-up": "Демо: изпробвайте друг вид преглед",
+    "Demo": "Демо",
     "Switch to dark theme": "Тъмна тема",
+    "About 12 min · No sign-up": "Около 12 мин · Без регистрация",
+    "How it works": "Как работи",
+    "Choose your visit": "Изберете вида преглед",
+    "The questions follow the kind of appointment you have.": "Въпросите следват вида на прегледа ви.",
+    "Answer four short chapters": "Отговорете на четири кратки части",
+    "About 12 minutes, a few questions per screen. You can go back and change any answer.": "Около 12 минути, по няколко въпроса на екран. Можете да се върнете и да промените всеки отговор.",
+    "Check your brief": "Проверете обобщението",
+    "AI puts your answers on one page. It adds no diagnosis, and you can edit everything.": "AI подрежда отговорите ви на една страница. Не добавя диагноза и можете да редактирате всичко.",
+    "Show it to your doctor": "Покажете го на лекаря",
+    "Open it on your phone at the start of the appointment.": "Отворете го от телефона си в началото на прегледа.",
+    "What you get": "Какво получавате",
+    "Done": "Готово",
+    "Up next": "Следва",
     "Switch to light theme": "Светла тема",
     "In this demo, the questions and the example brief are written for a gynecology visit.": "В това демо въпросите и примерното обобщение са за гинекологичен преглед."
   };
@@ -1263,8 +2137,8 @@ th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
   function t(s){ return lang === 'bg' && BG[s] ? BG[s] : s; }
   var lastCh = 0, lastRemaining = 0;
   function renderMins(){
-    if (lastCh === 0) minsEl.textContent = t('About 12 min');
-    else if (lastCh === 5) minsEl.textContent = t('Example brief');
+    if (lastCh === 0) minsEl.textContent = screens[current].id === 's-home' ? '' : t('About 12 min');
+    else if (lastCh >= 5) minsEl.textContent = '';
     else if (lastRemaining < 0.5) minsEl.textContent = t('Almost done');
     else {
       var n = Math.max(1, Math.round(lastRemaining));
@@ -1301,6 +2175,8 @@ th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
     Array.prototype.forEach.call(document.querySelectorAll('.lang-btn'), function(b){ b.setAttribute('aria-pressed', b.dataset.lang === l ? 'true' : 'false'); });
     renderMins();
     renderThemeLabel();
+    renderRoadmaps();
+    renderAppts(); renderHistory(); renderDelete(); applyTopicText();
     try { localStorage.setItem('bc-lang', l); } catch (e) {}
   }
   Array.prototype.forEach.call(document.querySelectorAll('.lang-btn'), function(b){
@@ -1323,8 +2199,29 @@ th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
     try { localStorage.setItem('bc-theme', next); } catch (e) {}
     renderThemeLabel();
   });
-  try { var st = localStorage.getItem('bc-theme'); if (st) document.documentElement.setAttribute('data-theme', st); } catch (e) {}
+  var st = null; try { st = localStorage.getItem('bc-theme'); } catch (e) {}
+  document.documentElement.setAttribute('data-theme', st || 'light');
   renderThemeLabel();
+
+  // Roadmap on break screens: what's done, what's next
+  function renderRoadmaps(){
+    var names = ["Why you're going", 'Health history', 'Daily life', visitNames[topic], 'Your brief'];
+    Array.prototype.forEach.call(document.querySelectorAll('.roadmap'), function(ol){
+      var done = +ol.dataset.done;
+      ol.innerHTML = '';
+      names.forEach(function(n, i){
+        var li = document.createElement('li');
+        li.className = i < done ? 'r-done' : (i === done ? 'r-next' : 'r-later');
+        var num = document.createElement('span'); num.className = 'rn'; num.textContent = i < done ? '✓' : String(i + 1);
+        var label = document.createElement('span'); label.textContent = t(n);
+        var st = document.createElement('span'); st.className = 'st'; st.textContent = t(i < done ? 'Done' : (i === done ? 'Up next' : ''));
+        li.appendChild(num); li.appendChild(label); if (st.textContent) li.appendChild(st);
+        ol.appendChild(li);
+      });
+    });
+  }
+  renderRoadmaps();
+  renderAppts(); renderHistory(); renderDelete(); setMode('patient'); setTopic('gyn');
 
   var saved = 'en';
   try { saved = localStorage.getItem('bc-lang') || 'en'; } catch (e) {}
