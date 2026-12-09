@@ -588,6 +588,8 @@ textarea{border-radius:24px}
 .info[aria-expanded="true"]{background:var(--ink);color:var(--surface)}
 .tipbox{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:5;background:var(--ink);color:var(--surface);border-radius:20px;padding:14px 18px;font-size:1rem;line-height:1.45;box-shadow:0 12px 28px -12px rgba(0,0,0,.45)}
 
+.chips.stack{grid-template-columns:1fr}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -1372,6 +1374,7 @@ textarea{border-radius:24px}
     current = Math.max(0, Math.min(screens.length - 1, n));
     screens.forEach(function(s, k){ s.hidden = k !== current; });
     var s = screens[current], ch = +s.dataset.chapter;
+    fitChips(s);
     var inFlow = ch >= 1 && ch <= 4;
     progress.hidden = !inFlow;
     var remaining = 0;
@@ -1422,6 +1425,19 @@ textarea{border-radius:24px}
       }
     });
   });
+
+  // Answer chips: if any label needs two lines, show the whole group as a one-column list
+  function fitChips(scope){
+    Array.prototype.forEach.call(scope.querySelectorAll('.chips:not(.topic-pick)'), function(g){
+      if (g.closest('.yn')) return;
+      g.classList.remove('stack');
+      var cs = g.querySelectorAll('.chip'); if (!cs.length) return;
+      var hs = Array.prototype.map.call(cs, function(c){ return c.offsetHeight; });
+      if (Math.max.apply(null, hs) - Math.min.apply(null, hs) > 4) g.classList.add('stack');
+    });
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ fitChips(screens[current]); });
+  var fitT; window.addEventListener('resize', function(){ clearTimeout(fitT); fitT = setTimeout(function(){ fitChips(screens[current]); }, 120); });
 
   // Info pop-ups: one open at a time; outside tap or Escape closes
   function closeTips(except){
@@ -2273,6 +2289,7 @@ textarea{border-radius:24px}
     renderRoadmaps();
     renderAppts(); renderHistory(); renderDelete(); applyTopicText();
     try { localStorage.setItem('bc-lang', l); } catch (e) {}
+    fitChips(screens[current]);
   }
   Array.prototype.forEach.call(document.querySelectorAll('.lang-btn'), function(b){
     b.addEventListener('click', function(){ setLang(b.dataset.lang); });
